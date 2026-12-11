@@ -190,7 +190,7 @@ app.append(
     ),
     h('div', { class: 'scorebug', 'aria-label': 'Research summary' },
       h('p', { class: 'eyebrow' }, h('span', { class: 'live-dot' }), 'In progress'),
-      ...researchStudies.map((study) => h('div', { class: 'bug-row' }, h('b', {}, study.heading), h('span', {}, study.copy.split('. ')[0] + '.'))),
+      ...researchStudies.map((study) => h('div', { class: 'bug-row' }, h('b', {}, study.heading), h('span', {}, study.copy.split('. ')[0].replace(/\.?$/, '.')))),
       h('p', { class: 'mono small' }, `${manuscript.status}: ${manuscript.title}`),
     ),
   ),

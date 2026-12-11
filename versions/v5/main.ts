@@ -73,6 +73,17 @@ let microscope = false;
 let pointer = { x: 0, y: 0, inside: false };
 let treated = false;
 
+
+const monthIndex: Record<string, number> = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11, spring: 0, summer: 5, fall: 7, winter: 11 };
+
+// Start of a period like "Aug - Dec 2025" or "Spring 2026", as a fractional year.
+function startOf(period: string): number {
+  const year = period.match(/\d{4}/);
+  if (!year) return 0;
+  const word = period.toLowerCase().match(/[a-z]+/);
+  return Number(year[0]) + (word && word[0] in monthIndex ? monthIndex[word[0]] / 12 : 0);
+}
+
 function resize() {
   size = Math.min(plateWrap.clientWidth || 600, 720);
   const ratio = window.devicePixelRatio || 1;
@@ -293,7 +304,7 @@ function animateTo() {
 function growthCurve() {
   const width = 640;
   const height = 220;
-  const points = [...experiences].reverse();
+  const points = [...experiences].sort((a, b) => startOf(a.period) - startOf(b.period));
   const logistic = (x: number) => 1 / (1 + Math.exp(-(x - 0.55) * 9));
   const path = Array.from({ length: 101 }, (_, index) => {
     const x = index / 100;

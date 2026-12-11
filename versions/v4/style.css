@@ -43,7 +43,8 @@ input[type=search]{background:var(--panel);border:1px solid var(--line);color:va
 .board-row{border-top:1px solid var(--line);animation:rowin .35s both;animation-delay:calc(var(--i)*25ms)}
 @keyframes rowin{from{opacity:0;transform:translateY(4px)}}
 .board-row:hover{background:#0f2016}
-.line-name{all:unset;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.board-row>[role=cell]{min-width:0}
+.line-name{all:unset;cursor:pointer;display:flex;flex-direction:column;min-width:0;width:100%;box-sizing:border-box}
 .line-name b{font-size:15px}.line-name span{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .line-name:focus-visible b{text-decoration:underline}
 .league{font:700 10px ui-monospace,Menlo,monospace;color:var(--dim)}
