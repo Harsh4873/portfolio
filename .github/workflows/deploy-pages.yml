@@ -58,6 +58,8 @@ jobs:
           test ! -e dist/CNAME
           find dist/assets -type f | grep -q .
           grep -q '/portfolio/assets/' dist/index.html
+          for page in v0 v1 v2 v3 v4 v5; do test -f "dist/$page/index.html"; done
+          grep -q '/portfolio/v0/assets/' dist/v0/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
