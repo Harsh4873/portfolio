@@ -70,3 +70,14 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 footer{margin-top:56px;font-size:13px;color:var(--dim)}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.map-col{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}.map-wrap{width:min(100%,520px)}}
 @media (prefers-reduced-motion:reduce){.spin{transition:none}}
+.gene-index{display:grid;gap:18px}
+.gene-group h3{display:flex;align-items:center;gap:8px;font:600 12px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin:0 0 8px}
+.gene-group h3 span:last-child{color:var(--dim);font-weight:400}
+.gene-group ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gene-group li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:#11161d;border:1px solid var(--line);border-radius:8px;padding:8px 12px;transition:border-color .15s}
+.gene-group li:hover,.gene-group li:focus-within{border-color:var(--accent)}
+.gene-pick{all:unset;cursor:pointer;display:grid;gap:2px;min-width:0}
+.gene-pick b{font-weight:600;color:var(--ink)}
+.gene-pick span{font-size:13px;color:var(--dim);line-height:1.45}
+.gene-pick:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.gene-group li>a{font:12px ui-monospace,Menlo,monospace;white-space:nowrap}
