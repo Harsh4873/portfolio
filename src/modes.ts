@@ -77,8 +77,9 @@ const switchCss = `
 *{box-sizing:border-box}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.fab{position:relative;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:10px 16px 10px 12px;background:#fffdf8;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.fab::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:inherit;background:conic-gradient(from var(--spin,0deg),#730f24,#f0c75e,#2fe37a,#5ad1c4,#730f24);animation:spin 6s linear infinite}
+.fab{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:10px 16px 10px 12px;background:none;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.fab::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fffdf8}
+.fab::before{content:"";position:absolute;inset:-3px;z-index:-2;border-radius:inherit;background:conic-gradient(from var(--spin,0deg),#730f24,#f0c75e,#2fe37a,#5ad1c4,#730f24);animation:spin 6s linear infinite}
 @property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--spin:360deg}}
 .fab:hover{transform:translateY(-1px)}
