@@ -25,11 +25,6 @@ export const modes: ModeInfo[] = [
 
 const OWNED = 'data-portfolio-mode';
 const SEEN_KEY = 'portfolio-modes-seen';
-const experiments = [
-  { label: 'Posterior', href: '/portfolio/v2/' },
-  { label: 'Terminal', href: '/portfolio/v3/' },
-  { label: 'Acid-fast', href: '/portfolio/v5/' },
-];
 
 function isMode(value: string | null): value is Mode {
   return value === 'boring' || value === 'research' || value === 'sports';
@@ -102,7 +97,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opt small{display:block;color:#6d665e;font-size:12px}
 .opt[aria-pressed=true] b::after{content:" · on";font-weight:500;color:#6d665e}
 .foot{margin:8px 6px 2px;font-size:12px;color:#6d665e}
-.foot a{color:#730f24}
 kbd{font:600 11px ui-monospace,Menlo,monospace;border:1px solid #d8d2c8;border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff}
 .nudge{position:relative;max-width:240px;padding:10px 34px 10px 12px;border-radius:12px;background:#141414;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .25s ease-out}
 .nudge[hidden]{display:none}
@@ -164,8 +158,8 @@ export function initModes(): ModeController {
     const existing = loaded.get(mode);
     if (existing) return existing;
     const [design, css] = mode === 'research'
-      ? await Promise.all([import('../versions/v1/app'), import('../versions/v1/style.css?inline')])
-      : await Promise.all([import('../versions/v4/app'), import('../versions/v4/style.css?inline')]);
+      ? await Promise.all([import('../modes/research/app'), import('../modes/research/style.css?inline')])
+      : await Promise.all([import('../modes/sports/app'), import('../modes/sports/style.css?inline')]);
     const style = document.createElement('style');
     style.setAttribute(OWNED, mode);
     style.setAttribute('media', 'not all');
@@ -304,13 +298,7 @@ export function initModes(): ModeController {
   foot.append('Press ');
   const kbd = document.createElement('kbd');
   kbd.textContent = 'M';
-  foot.append(kbd, ' to cycle. More experiments: ');
-  experiments.forEach((item, index) => {
-    const link = document.createElement('a');
-    link.href = item.href;
-    link.textContent = item.label;
-    foot.append(link, index < experiments.length - 1 ? ', ' : '.');
-  });
+  foot.append(kbd, ' to cycle through them.');
   menu.append(foot);
 
   const fab = document.createElement('button');

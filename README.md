@@ -11,14 +11,9 @@ The source for Harsh Dave's personal site, published at `harsh.bet`. A single-pa
 
 Content is data-driven: edit `src/content.ts` to update what the site shows.
 
-## Versions
+## Modes
 
-Alternate designs live beside the main page and share `src/content.ts`:
-
-- `/portfolio/v0/` — a frozen build of the site as of December 2026 (`public/v0`, tag `snapshot-2026-12-11`)
-- `/portfolio/v1/` Genome · `/v2/` Posterior · `/v3/` Terminal · `/v4/` Sportsbook · `/v5/` Acid-fast
-
-Each version is an entry page (`v1/index.html` …) with its code in `versions/`. A switcher at the bottom of each page moves between them.
+The page has three modes that share `src/content.ts`: Boring (the React page in `src/`), Research (a genome map, `modes/research`) and Sports (a game-day board, `modes/sports`). `src/modes.ts` loads a mode on first use and switches in place with a page transition. Use the floating mode button, press `M`, or link to `?mode=research` / `?mode=sports`.
 
 ## Development
 

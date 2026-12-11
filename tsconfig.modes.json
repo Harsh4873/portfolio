@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["modes", "src/vite-env.d.ts"]
+}

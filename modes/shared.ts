@@ -109,18 +109,6 @@ export function reducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Deterministic pseudo-random numbers, so generated art looks the same on every visit. */
-export function rng(seed: number) {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export function hash(text: string) {
   let value = 2166136261;
   for (let index = 0; index < text.length; index += 1) {
@@ -128,35 +116,4 @@ export function hash(text: string) {
     value = Math.imul(value, 16777619);
   }
   return value >>> 0;
-}
-
-export const versions = [
-  { id: 'v0', label: 'Original', href: '/portfolio/v0/' },
-  { id: 'v1', label: 'Genome', href: '/portfolio/v1/' },
-  { id: 'v2', label: 'Posterior', href: '/portfolio/v2/' },
-  { id: 'v3', label: 'Terminal', href: '/portfolio/v3/' },
-  { id: 'v4', label: 'Sportsbook', href: '/portfolio/v4/' },
-  { id: 'v5', label: 'Acid-fast', href: '/portfolio/v5/' },
-];
-
-/** A small floating switcher so the versions can be compared side by side. */
-export function mountSwitcher(current: string) {
-  const style = h('style', {}, `
-    .vswitch{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(20,20,22,.86);backdrop-filter:blur(8px);font:500 12px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-    .vswitch a{color:#cfcfd4;text-decoration:none;padding:7px 10px;border-radius:999px;white-space:nowrap}
-    .vswitch a:hover,.vswitch a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
-    .vswitch a[aria-current]{background:#fff;color:#111}
-    .vswitch .vs-label{display:none}
-    @media (min-width:760px){.vswitch .vs-label{display:inline}}
-    @media print{.vswitch{display:none}}
-  `);
-  const nav = h('nav', { class: 'vswitch', 'aria-label': 'Portfolio versions' },
-    versions.map((version) => h('a', {
-      href: version.href,
-      'aria-current': version.id === current ? 'page' : undefined,
-      title: version.label,
-    }, version.id, h('span', { class: 'vs-label' }, ` ${version.label}`))),
-  );
-  document.head.append(style);
-  document.body.append(nav);
 }
