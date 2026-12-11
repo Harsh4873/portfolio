@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import {
   experiences,
   news,
@@ -203,6 +203,25 @@ function NewsList() {
   );
 }
 
+function switchMode(mode: 'research' | 'sports') {
+  return (event: MouseEvent<HTMLButtonElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    window.dispatchEvent(new CustomEvent('portfolio:mode', {
+      detail: { mode, x: box.left + box.width / 2, y: box.top + box.height / 2 },
+    }));
+  };
+}
+
+function ModeTeaser() {
+  return (
+    <p className="mode-teaser">
+      <span>Too plain? This page has two other modes:</span>
+      <button type="button" className="mode-chip mode-chip-research" onClick={switchMode('research')}>Research</button>
+      <button type="button" className="mode-chip mode-chip-sports" onClick={switchMode('sports')}>Sports</button>
+    </p>
+  );
+}
+
 function PortfolioPage() {
   return (
     <>
@@ -217,6 +236,7 @@ function PortfolioPage() {
           <nav className="hero-actions" aria-label="Explore portfolio">
             <a className="primary-action" href="#research">Explore research <span aria-hidden="true">↗</span></a>
           </nav>
+          <ModeTeaser />
           <nav className="profile-links" aria-label="Profile links">
             {profile.links.filter(link => ['Resume', 'CV', 'GitHub', 'Email'].includes(link.label)).map((link) => (
               <a

@@ -42,6 +42,9 @@ function slug(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
+const groupRank: Record<Group, number> = { Research: 0, Models: 1, Study: 2, Everyday: 3, 'Team builds': 4 };
+
+// Ordered by area so research leads; the sort is stable inside each area.
 export const works: Work[] = [
   ...labProjects.map((item) => ({
     id: slug(item.title),
@@ -64,7 +67,7 @@ export const works: Work[] = [
     group: 'Team builds' as Group,
     kicker: item.kicker,
   })),
-];
+].sort((a, b) => groupRank[a.group] - groupRank[b.group]);
 
 export const groups: Group[] = ['Research', 'Models', 'Study', 'Everyday', 'Team builds'];
 
