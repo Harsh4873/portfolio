@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Portfolio · Documentation</title>
+<meta name="description" content="A personal site that shows the same research, work and projects in three switchable looks: a plain page, a genome map and a game-day board.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index,follow">
+<style>
+/* harsh.bet docs kit v1. One self-contained page per app; edit --accent per app. */
+:root{
+  --accent:#730f24;--accent-ink:var(--accent);
+  --bg:#f7f7f5;--panel:#ffffff;--panel-2:#f1f1ee;--ink:#17181b;--ink-2:#4a4d55;--ink-3:#7a7e88;
+  --line:#e3e3df;--code:#f3f2ee;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  --soft:color-mix(in oklab,var(--accent) 12%,transparent);
+  --soft-2:color-mix(in oklab,var(--accent) 22%,transparent);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root{--accent-ink:color-mix(in oklab,var(--accent) 50%,#fff);
+  --bg:#0e0f12;--panel:#16181d;--panel-2:#1c1f25;--ink:#eceef2;--ink-2:#b7bcc6;--ink-3:#868c98;
+  --line:#272b33;--code:#1b1e24;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--accent-ink);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--panel);padding:8px 12px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);text-decoration:none;min-width:0}
+.dot{width:22px;height:22px;border-radius:7px;background:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none}
+.brand small{color:var(--ink-3);font-weight:500}
+.bar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:550;white-space:nowrap}
+.btn:hover{border-color:var(--accent-ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent-ink);color:#fff}
+
+/* hero */
+.hero{max-width:1180px;margin:0 auto;padding:44px 20px 8px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent-ink);background:var(--soft);padding:7px 10px;border-radius:999px}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:16px 0 10px}
+.hero p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink-2);max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink-2)}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14px}
+nav.toc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px}
+nav.toc a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--ink-2);text-decoration:none}
+nav.toc a.on{color:var(--ink);border-left-color:var(--accent-ink);background:var(--soft);border-radius:0 8px 8px 0}
+nav.toc details summary{display:none}
+main{min-width:0}
+section{scroll-margin-top:80px;padding-top:8px;margin-bottom:56px}
+h2{font-size:clamp(24px,3.2vw,30px);letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .n{font:600 13px/1 var(--mono);color:var(--accent-ink);background:var(--soft);padding:6px 8px;border-radius:8px}
+h3{font-size:19px;margin:28px 0 8px}
+h4{font-size:15px;margin:18px 0 6px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+.sub{color:var(--ink-2);margin:0 0 18px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:22px}
+li+li{margin-top:4px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+
+/* cards */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--shadow)}
+.card h4{margin:0 0 6px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.card .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent-ink);margin-bottom:10px;font-size:18px}
+.stat{font:700 clamp(24px,3vw,30px)/1.1 var(--sans);letter-spacing:-.02em}
+.stat+small{color:var(--ink-3);font-size:13px}
+
+/* flow diagram */
+.flow{display:flex;align-items:stretch;gap:0;margin:20px 0;overflow-x:auto;padding-bottom:4px}
+.flow .step{flex:1 1 0;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;position:relative}
+.flow .step b{display:block;font-size:15px}
+.flow .step span{display:block;color:var(--ink-2);font-size:13.5px;margin-top:4px}
+.flow .step .k{font:600 11px/1 var(--mono);color:var(--accent-ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:block}
+.flow .arrow{flex:0 0 28px;display:grid;place-items:center;color:var(--ink-3)}
+.flow .arrow::before{content:"→";font-size:20px}
+@media (max-width:760px){.flow{flex-direction:column}.flow .arrow{flex-basis:26px}.flow .arrow::before{content:"↓"}}
+
+/* callouts */
+.note{border:1px solid var(--soft-2);background:var(--soft);border-radius:var(--r);padding:14px 16px;margin:18px 0}
+.note.warn{border-color:color-mix(in oklab,#d97706 40%,transparent);background:color-mix(in oklab,#d97706 10%,transparent)}
+.note b:first-child{display:block;margin-bottom:2px}
+.note p{margin:4px 0 0}
+
+/* math */
+.eq{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.15em}
+.eq .cap{display:block;font-size:13px;color:var(--ink-3);margin-top:8px}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",serif}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:16px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);background:var(--panel-2)}
+tr:last-child td{border-bottom:0}
+td code,li code,p code{font:13.5px var(--mono);background:var(--code);padding:1px 5px;border-radius:5px;word-break:break-word}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.55 var(--mono)}
+
+/* key-value + tags */
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0}
+dl.kv dt{font-weight:600}
+dl.kv dd{margin:0;color:var(--ink-2)}
+@media (max-width:560px){dl.kv{grid-template-columns:1fr}dl.kv dd{margin-bottom:8px}}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:5px 8px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2);margin:2px 4px 2px 0}
+.tag.a{background:var(--soft);border-color:var(--soft-2);color:var(--accent-ink)}
+
+/* numbered steps */
+ol.steps{list-style:none;padding:0;counter-reset:s;margin:16px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:2px 0 14px 44px;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent-ink);font:700 13px/28px var(--sans);text-align:center}
+ol.steps>li::after{content:"";position:absolute;left:13.5px;top:32px;bottom:2px;width:1px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+
+/* faq */
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";float:right;color:var(--ink-3)}
+details.faq[open] summary::after{content:"–"}
+figure{margin:18px 0}
+figure svg{max-width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:6px}
+
+footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:14px}
+footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+
+/* phone */
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:12px;padding-top:12px}
+  nav.toc{position:static;max-height:none}
+  nav.toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  nav.toc details summary{display:block;cursor:pointer;font-weight:600}
+  nav.toc b{display:none}
+  nav.toc details[open] summary{margin-bottom:8px}
+  .hero{padding-top:28px}
+  .brand small{display:none}
+}
+@media print{.bar,nav.toc{display:none}.wrap{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>Portfolio <small>Documentation</small></a>
+  <span class="sp"></span>
+  <a class="btn primary" href="../">Open Portfolio</a>
+</div></header>
+
+<div class="hero">
+  <span class="eyebrow">Documentation</span>
+  <h1>Portfolio</h1>
+  <p class="lede">A personal site that shows the same research, work and projects in three switchable looks: a plain page, a genome map and a game-day board.</p>
+  <div class="meta"><span class="chip">harsh.bet/portfolio</span><span class="chip">Updated December 11, 2026</span></div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="On this page"><details open><summary>Contents</summary><b>On this page</b>
+    <!-- TOC links are filled in by the script below from the section headings -->
+  </details></nav>
+  <main id="content">
+    <section id="overview">
+      <h2>Overview</h2>
+      <p class="sub">The portfolio is the owner's personal site: research, work history, projects and contact details on one page. The same content can be shown in three different looks, called modes. Every mode reads from one typed content file, so a change there shows up everywhere.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📄</div><h4>Boring mode</h4><p>The default. A plain, fast React page with a side rail, a research section, work history, a searchable project gallery and contact details.</p></div>
+        <div class="card"><div class="ico">🧬</div><h4>Research mode</h4><p>Projects drawn as genes on a circular bacterial genome map, with a BLAST-style search, a codon translator and a dN/dS explainer.</p></div>
+        <div class="card"><div class="ico">🏀</div><h4>Sports mode</h4><p>A game-day board: projects as betting lines, a shareable "slip", a career box score and two drawn courts.</p></div>
+        <div class="card"><div class="ico">🔀</div><h4>Mode switch</h4><p>A floating button at the bottom right, the <b>M</b> key, two chips on the Boring page, or a link with <code>?mode=</code>.</p></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="stat">3</div><small>modes sharing one content file</small></div>
+        <div class="card"><div class="stat">20</div><small>projects on every mode (15 own builds, 5 team builds)</small></div>
+        <div class="card"><div class="stat">M</div><small>key that cycles the modes</small></div>
+        <div class="card"><div class="stat">1</div><small>value kept in the browser (whether the mode tip was seen)</small></div>
+      </div>
+    </section>
+
+    <section id="quick-start">
+      <h2>How to use it</h2>
+      <p class="sub">The page opens in Boring mode unless the address names another mode. Switching never reloads the page.</p>
+      <div class="flow">
+        <div class="step"><span class="k">Open</span><b>Boring page</b><span>Read, search projects, open details.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">Switch</span><b>Pick a mode</b><span>Button, chip, or press M.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">Load</span><b>First use only</b><span>The mode's code and styles download once.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">Share</span><b>Address updates</b><span><code>?mode=</code> (and <code>slip=</code> in Sports) can be copied.</span></div>
+      </div>
+      <h3>Ways to switch</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Control</th><th>Where</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Mode button</td><td>Bottom right, every mode</td><td>Shows the current mode ("Boring mode · bored? switch"). Opens a <b>Pick a mode</b> menu with a swatch and one-line description for each mode.</td></tr>
+          <tr><td><b>M</b> key</td><td>Anywhere on the page</td><td>Cycles Boring → Research → Sports → Boring.</td></tr>
+          <tr><td>Research / Sports chips</td><td>Boring page, under the intro ("Too plain?")</td><td>Switches straight to that mode, with the reveal starting from the chip.</td></tr>
+          <tr><td>"Boring mode" link</td><td>Footer of Research and Sports</td><td>Goes back to the plain page in place.</td></tr>
+          <tr><td>Address</td><td>Any link</td><td><code>?mode=research</code> or <code>?mode=sports</code> opens straight into that mode.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Keyboard</h3>
+      <dl class="kv">
+        <dt><b>M</b></dt><dd>Next mode. Ignored while typing in a text box, a select or editable text, and when Ctrl, Alt or Cmd is held.</dd>
+        <dt>Arrow Up / Down</dt><dd>Move between options in the open mode menu (wraps around).</dd>
+        <dt>Escape</dt><dd>Closes the mode menu and returns focus to the button. On a phone-width Boring page it also closes the side menu.</dd>
+        <dt>Enter / Space</dt><dd>On a focused gene arc in Research mode, selects it.</dd>
+      </dl>
+      <div class="note"><b>Phone tips</b><p>The mode button stays in the corner on small screens and drops its "switch" hint below 520 px wide. On the Boring page the side rail becomes a menu button; while it is open, the rest of the page is inert and Tab stays inside the menu.</p></div>
+    </section>
+
+    <section id="boring">
+      <h2>Boring mode</h2>
+      <p class="sub">The plain page is a React app (<code>src/App.tsx</code>). It is one long page with in-page anchors, so it needs no server routing.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Section</th><th>Anchor</th><th>What it shows</th></tr></thead>
+        <tbody>
+          <tr><td>Profile</td><td><code>#start</code></td><td>Role, degree line, a one-line research summary, the mode chips, quick links (Resume, CV, GitHub, Email) and a portrait.</td></tr>
+          <tr><td>Research</td><td><code>#research</code></td><td>Current studies, a manuscript status line, a collapsible list of research software and methods, and this term's coursework as expandable cards.</td></tr>
+          <tr><td>Work</td><td><code>#experience</code></td><td>Each role with period, summary, tools and a "details" panel of highlights. A collapsed <b>Past updates</b> list sits at the end.</td></tr>
+          <tr><td>Projects</td><td><code>#projects</code></td><td>The project gallery (below).</td></tr>
+          <tr><td>Contact</td><td><code>#about</code></td><td>A mail button, a <b>Copy email</b> button, education, other links and sports played.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Navigation</h3>
+      <ul>
+        <li>The side rail highlights the section whose top has passed a line 30% down the screen (at most 240 px).</li>
+        <li>Old-style links such as <code>#/projects</code> are rewritten to <code>#projects</code> on load.</li>
+        <li>A <b>Skip to content</b> link is the first thing a keyboard user reaches.</li>
+        <li>The footer links to the main site, the app list, this documentation, and back to the top.</li>
+      </ul>
+      <h3>Project gallery</h3>
+      <ul>
+        <li><b>Search</b> matches every word you type (all must appear) against the title, summary, description, context and tools. A clear button and a <b>Show all projects</b> button reset it.</li>
+        <li><b>Cards / List</b> switches the layout.</li>
+        <li><b>Read about it</b> or a tap on the screenshot opens a dialog with all screenshots (a strip to pick between them, and a link to the full image), detail sections, tool tags and an <b>Open project</b> link. A click outside the dialog closes it, and focus returns to the button that opened it.</li>
+      </ul>
+      <div class="note"><b>Missing images</b><p>Every picture goes through a small component that tries a fallback image first and then shows a labelled empty slot, so a missing screenshot never breaks the layout.</p></div>
+    </section>
+
+    <section id="switching">
+      <h2>How switching works</h2>
+      <p class="sub">The switcher lives in <code>src/modes.ts</code>. It runs before React renders and works on top of the Boring page rather than replacing it.</p>
+      <div class="flow">
+        <div class="step"><span class="k">1</span><b>Load once</b><span>Research or Sports code and its CSS (as a string) are imported on first use.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">2</span><b>Mount</b><span>The mode draws itself into its own hidden pane next to the React root.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">3</span><b>Swap styles</b><span>Stylesheets of other modes get <code>media="not all"</code>; the chosen one gets <code>all</code>.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">4</span><b>Show pane</b><span>Other panes and the React root are hidden. Page scrolls to the top.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">5</span><b>Update</b><span>Address, <code>theme-color</code> and <code>color-scheme</code> are set for the mode.</span></div>
+      </div>
+      <h3>Transition</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Browser support</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>View Transitions API</td><td>The new mode is revealed as a growing circle from the click point over 800 ms, while the old view shrinks to 93% and dims.</td></tr>
+          <tr><td>Web Animations only</td><td>A veil in the new mode's background colour grows as a circle (520 ms), the mode switches under it, then the veil fades (320 ms).</td></tr>
+          <tr><td>Reduced motion, or neither API</td><td>Instant switch.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The circle reaches the farthest screen corner from its origin:</p>
+      <div class="eq"><math display="block"><mi>r</mi><mo>=</mo><msqrt><mrow><mo>max</mo><msup><mo stretchy="false">(</mo><mrow></mrow></msup><mi>x</mi><mo>,</mo><mi>W</mi><mo>−</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo>max</mo><mo stretchy="false">(</mo><mi>y</mi><mo>,</mo><mi>H</mi><mo>−</mo><mi>y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></math><span class="cap">(x, y) is the click point, or the centre of the mode button when there is none; W and H are the window size.</span></div>
+      <ul>
+        <li>A second switch is ignored while one is still running.</li>
+        <li>Switching to Sports also throws a small drawn basketball or shuttlecock across the screen (skipped with reduced motion).</li>
+        <li>Any part of the page can ask for a switch by sending a <code>portfolio:mode</code> event with <code>{ mode, x, y }</code>; the Boring page chips do this.</li>
+      </ul>
+      <h3>Address and deep links</h3>
+      <dl class="kv">
+        <dt><code>?mode=research</code></dt><dd>Opens in Research mode. The Boring page is hidden and its styles turned off before the mode loads, so it never flashes.</dd>
+        <dt><code>?mode=sports</code></dt><dd>Opens in Sports mode.</dd>
+        <dt><code>&amp;slip=a,b</code></dt><dd>Sports only: preloads those projects into the slip. Unknown ids are skipped. Leaving Sports removes it.</dd>
+        <dt>no <code>mode</code></dt><dd>Boring mode. Switching back to Boring removes the parameter.</dd>
+      </dl>
+      <p>The address is changed with <code>history.replaceState</code>, so switching modes does not add Back-button steps.</p>
+      <h3>The mode button</h3>
+      <p>The button is built inside a shadow DOM (<code>#mode-switch</code>), so no mode's CSS can restyle it. On a first visit a tip ("This page has three modes…") appears after 1.2 s and hides after 11 s. Opening the menu, using a chip, pressing M or closing the tip marks it as seen, stored under <code>portfolio-modes-seen</code>. If storage is blocked the tip is simply not shown.</p>
+    </section>
+
+    <section id="research">
+      <h2>Research mode</h2>
+      <p class="sub">A dark page that draws the portfolio as an annotated bacterial chromosome (<code>modes/research/app.ts</code>). The map uses the real length of the <i>M. tuberculosis</i> H37Rv chromosome, 4,411,532 bp; everything placed on it is decoration.</p>
+      <figure>
+        <svg viewBox="0 0 320 220" role="img" aria-label="Sketch of the genome map: three rings of arcs around a centre label">
+          <circle cx="110" cy="110" r="96" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+          <path d="M110 22 A88 88 0 0 1 186 66" fill="none" stroke="var(--accent)" stroke-width="10"/>
+          <path d="M193 120 A84 84 0 0 1 150 185" fill="none" stroke="var(--accent)" stroke-opacity=".6" stroke-width="10"/>
+          <path d="M120 33 A78 78 0 0 1 176 70" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="10" transform="rotate(120 110 110)"/>
+          <path d="M110 50 A60 60 0 0 1 170 110" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="13"/>
+          <path d="M50 110 A60 60 0 0 1 80 58" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="13"/>
+          <text x="110" y="106" text-anchor="middle" font-size="11" fill="currentColor">chromosome</text>
+          <text x="110" y="121" text-anchor="middle" font-size="9" fill="currentColor" opacity=".7">genes · operons</text>
+          <text x="110" y="14" text-anchor="middle" font-size="9" fill="currentColor">ori</text>
+          <g font-size="10" fill="currentColor">
+            <text x="222" y="60">Lane 1: genes on +</text>
+            <text x="222" y="80">Lane 2: genes on −</text>
+            <text x="222" y="100">Lane 3: operons</text>
+            <text x="222" y="120">(work history)</text>
+            <text x="222" y="150">Ticks every 100 kb,</text>
+            <text x="222" y="164">labels every 500 kb</text>
+          </g>
+        </svg>
+        <figcaption>Projects alternate between the two outer lanes; roles from the work history sit on the inner lane.</figcaption>
+      </figure>
+      <h3>Map layout</h3>
+      <p>With <i>n</i> projects, <i>m</i> roles and genome length <i>G</i>, each item gets an equal slot. Project <i>i</i> (counting from 0) and role <i>j</i> are placed at:</p>
+      <div class="eq"><math display="block"><mtable><mtr><mtd><msub><mi>s</mi><mi>g</mi></msub><mo>=</mo><mfrac><mi>G</mi><mi>n</mi></mfrac><mo>,</mo><mspace width="1em"/><msub><mtext>start</mtext><mi>i</mi></msub><mo>=</mo><mi>i</mi><msub><mi>s</mi><mi>g</mi></msub><mo>+</mo><mn>0.12</mn><msub><mi>s</mi><mi>g</mi></msub><mo>,</mo><mspace width="1em"/><msub><mtext>end</mtext><mi>i</mi></msub><mo>=</mo><msub><mtext>start</mtext><mi>i</mi></msub><mo>+</mo><mn>0.74</mn><msub><mi>s</mi><mi>g</mi></msub></mtd></mtr><mtr><mtd><msub><mi>s</mi><mi>o</mi></msub><mo>=</mo><mfrac><mi>G</mi><mi>m</mi></mfrac><mo>,</mo><mspace width="1em"/><msub><mtext>start</mtext><mi>j</mi></msub><mo>=</mo><mi>j</mi><msub><mi>s</mi><mi>o</mi></msub><mo>+</mo><mn>0.05</mn><msub><mi>s</mi><mi>o</mi></msub><mo>,</mo><mspace width="1em"/><msub><mtext>end</mtext><mi>j</mi></msub><mo>=</mo><msub><mtext>start</mtext><mi>j</mi></msub><mo>+</mo><mn>0.9</mn><msub><mi>s</mi><mi>o</mi></msub></mtd></mtr><mtr><mtd><mi>θ</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>π</mi><mfrac><mi>p</mi><mi>G</mi></mfrac><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mtd></mtr></mtable></math><span class="cap">θ puts position 0 ("ori") at the top. Even-numbered projects go on the + strand, odd ones on the − strand; roles are placed in reverse of their listed order.</span></div>
+      <ul>
+        <li>Each project gets a numbered locus tag (with a <code>c</code> suffix on the − strand) and its group colour: Research, Models, Study, Everyday or Team builds.</li>
+        <li>Hover shows a tooltip with the tag, title and coordinates. Click, Enter or Space selects the arc: the ring rotates the shorter way until that arc's midpoint is at the top, and an <b>Annotation</b> card shows product (summary), note, tools (or "GO-style terms" for roles), a screenshot and an open link.</li>
+        <li>Colour chips above the map dim or restore each group's arcs, plus a "Work" chip for the roles.</li>
+        <li>A wavy inner track is pure texture made from sine waves; it is not data.</li>
+        <li><b>All N projects</b> lists every project by group with a count; picking one selects it on the map.</li>
+      </ul>
+      <h3>BLAST the portfolio</h3>
+      <p>A search box that ranks every gene and operon by how many times your text (two characters or more, case ignored) appears in its title, summary, note, tools and highlights. The top 6 are shown as alignment-style hits with the match highlighted in about 18 characters of context. The score is a playful stand-in for a bit score:</p>
+      <div class="eq"><math display="block"><mtext>bits</mtext><mo>=</mo><mi>c</mi><mo>×</mo><mi>ℓ</mi><mo>×</mo><mn>1.9</mn><mo>+</mo><mn>20</mn></math><span class="cap">c = number of matches, ℓ = length of the query. No matches shows "No hits found". A hit selects that locus.</span></div>
+      <h3>Translate yourself</h3>
+      <p>Type up to 40 characters (it starts with the owner's name). Letters are read as one-letter amino-acid codes, each turned into one fixed GC-rich codon, and wrapped with a start codon (ATG) and a stop codon (TGA). It shows the DNA, the peptide, its length and the GC percentage. Letters that are not amino acids (B, J, O, U, X, Z) are listed and left out.</p>
+      <h3>What is dN/dS?</h3>
+      <p>Four sliders set nonsynonymous and synonymous changes and sites. The page computes the ratio on raw counts:</p>
+      <div class="eq"><math display="block"><mi>ω</mi><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mi>d</mi></msub><mo>/</mo><mi>N</mi></mrow><mrow><msub><mi>S</mi><mi>d</mi></msub><mo>/</mo><mi>S</mi></mrow></mfrac></math><span class="cap">ω &gt; 1.05 reads as positive selection, ω &lt; 0.95 as purifying selection, otherwise close to neutral. The bar fills to ω/3. Defaults: N<sub>d</sub> 18, S<sub>d</sub> 12, N 720, S 240.</span></div>
+      <p>The page says plainly that this is a teaching toy without the multiple-hit correction or per-codon model used in real analyses.</p>
+      <p>Page order: the map (with its group chips and legend) on one side; on the other an intro with links, <b>Annotation</b> (the first gene is selected on load), <b>All N projects</b>, <b>BLAST the portfolio</b>, a <b>Research</b> summary, <b>What is dN/dS?</b>, <b>Translate yourself</b> and a <b>Changelog</b>. The footer has "Boring mode" and app links.</p>
+    </section>
+
+    <section id="sports">
+      <h2>Sports mode</h2>
+      <p class="sub">A dark, scoreboard-style page (<code>modes/sports/app.ts</code>). It is a theme only: nothing on it takes or places a bet.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📰</div><h4>Ticker</h4><p>Recent updates scroll across the top; the newest is marked NEW, the rest FINAL.</p></div>
+        <div class="card"><div class="ico">🏟️</div><h4>Hero and leaders</h4><p>A "featured matchup" headline, a scorebug with current research threads, and six stat tiles using numbers already published on the page.</p></div>
+        <div class="card"><div class="ico">📋</div><h4>Today's lines</h4><p>Every project as a row: name and summary, league code, odds, and a <b>+</b> to add it to the slip.</p></div>
+        <div class="card"><div class="ico">🎟️</div><h4>Slip</h4><p>Your picked projects, each with an Open link and a remove button. <b>Copy slip link</b> copies an address that rebuilds the same slip.</p></div>
+        <div class="card"><div class="ico">📊</div><h4>Box score</h4><p>A table of every role: season, team, position and its first highlight.</p></div>
+        <div class="card"><div class="ico">🏸</div><h4>Off the clock</h4><p>Drawn basketball and badminton courts with a looping shot animation (still images with reduced motion), then a scouting report.</p></div>
+      </div>
+      <h3>The board</h3>
+      <ul>
+        <li><b>League tabs</b> filter by group: All, RSRCH, MODEL, STUDY, DAILY, TEAM.</li>
+        <li><b>Search lines</b> filters by text in the title, summary and tools, together with the tab.</li>
+        <li>Tapping a project name opens a dialog with the league, screenshot, summary, detail, tools and an <b>Open project</b> button. A click on the backdrop closes it.</li>
+      </ul>
+      <h3>How the odds are made</h3>
+      <p>Each line's odds come from its title alone, through a 32-bit FNV-1a hash <i>h</i>, so they never change unless the title does:</p>
+      <div class="eq"><math display="block"><mi>v</mi><mo>=</mo><mi>h</mi><mspace width="0.3em"/><mo lspace="0" rspace="0">mod</mo><mspace width="0.3em"/><mn>900</mn><mo>,</mo><mspace width="1.2em"/><mtext>odds</mtext><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mo>−</mo><mo stretchy="false">(</mo><mn>110</mn><mo>+</mo><mi>v</mi><mo stretchy="false">)</mo></mtd><mtd><mi>v</mi><mo>&lt;</mo><mn>300</mn></mtd></mtr><mtr><mtd><mo>+</mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mn>150</mn><mo stretchy="false">)</mo></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math><span class="cap">So favourites run from −110 to −409 and underdogs from +150 to +749.</span></div>
+      <h3>The slip</h3>
+      <p>Adding or removing a project updates the count, the list, every <b>+</b>/<b>✓</b> button and the <code>slip</code> parameter in the address straight away. The note reads as an "N-leg parlay" whose payout is N projects worth opening. <b>Clear</b> empties it. If copying fails, the button says to use the address bar instead.</p>
+    </section>
+
+    <section id="content">
+      <h2>Shared content</h2>
+      <p class="sub">All text lives in <code>src/content.ts</code> as typed data. The Boring page imports it directly; Research and Sports import it through <code>modes/shared.ts</code>.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Export</th><th>Shape</th><th>Used by</th></tr></thead>
+        <tbody>
+          <tr><td><code>profile</code></td><td>Name, role, degree, one-line thesis, summary, lab and lab link, education list, links (Resume, CV, GitHub, email…), portrait, contact line</td><td>All modes</td></tr>
+          <tr><td><code>labProjects</code></td><td><code>LabProject</code>: title, href, image(s), summary, question, details, tools</td><td>Gallery, genes, board lines</td></tr>
+          <tr><td><code>projects</code></td><td><code>Project</code>: title, kicker, summary, proof, details, tools, capture, link</td><td>Gallery, genes, board lines</td></tr>
+          <tr><td><code>experiences</code></td><td><code>Experience</code>: period, role, organization, kind, summary, highlights, tools</td><td>Work list, operons, box score</td></tr>
+          <tr><td><code>news</code></td><td><code>NewsItem</code>: date, kind, title, copy</td><td>Past updates, changelog, ticker</td></tr>
+          <tr><td><code>researchStudies</code>, <code>manuscript</code>, <code>researchCode</code></td><td>Study headings and copy, a status line, software links</td><td>Research sections, scorebug</td></tr>
+          <tr><td><code>coursework</code>, <code>courseworkTerm</code></td><td><code>Course</code>: code, title, description, topics</td><td>Boring research section</td></tr>
+          <tr><td><code>sports</code></td><td>List of sports</td><td>Contact, courts, scouting report</td></tr>
+        </tbody>
+      </table></div>
+      <h3>From content to "works"</h3>
+      <p><code>modes/shared.ts</code> merges own projects and team projects into one <code>works</code> list used by both themed modes. Each gets a URL-safe id from its title (used in slip links) and a group: a small title-to-group table picks Research, Models or Study; any other own project is Everyday; every team project is Team builds. The list is sorted by group in that order, keeping the written order inside each group.</p>
+      <div class="note"><b>Editing</b><p>To change what the site says, edit <code>src/content.ts</code>. Screenshots go in <code>public/project-captures/</code> and <code>public/other-captures/</code>; tests check that each one exists.</p></div>
+    </section>
+
+    <section id="architecture">
+      <h2>How it is built</h2>
+      <dl class="kv">
+        <dt>Boring page</dt><dd>React 18 + TypeScript, icons from lucide-react, one stylesheet (<code>src/styles.css</code>).</dd>
+        <dt>Research and Sports</dt><dd>Plain TypeScript that builds DOM nodes with a tiny <code>h()</code> helper; no framework. Each has its own <code>style.css</code>, imported with <code>?inline</code> so it can be switched on and off as a <code>&lt;style&gt;</code> tag.</dd>
+        <dt>Switcher</dt><dd><code>src/modes.ts</code>, started from <code>src/main.tsx</code> before React renders.</dd>
+        <dt>Build</dt><dd>Vite 6 with base <code>/portfolio/</code>. The two themed modes become separate chunks loaded on demand. They are type-checked with their own config, <code>tsconfig.modes.json</code>.</dd>
+        <dt>State</dt><dd>No database and no sign-in. The current mode and slip live only in the address; one localStorage key, <code>portfolio-modes-seen</code>, remembers the tip.</dd>
+      </dl>
+      <div class="tbl"><table>
+        <thead><tr><th>Mode</th><th>theme-color</th><th>Scheme</th></tr></thead>
+        <tbody>
+          <tr><td>Boring</td><td><span class="tag">#450c18</span></td><td>light</td></tr>
+          <tr><td>Research</td><td><span class="tag">#0b0f14</span></td><td>dark</td></tr>
+          <tr><td>Sports</td><td><span class="tag">#07100b</span></td><td>dark</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="privacy">
+      <h2>Data and privacy</h2>
+      <ul>
+        <li>The site is static. It sends nothing about visitors anywhere and has no analytics code.</li>
+        <li>The only thing it stores is <code>portfolio-modes-seen</code> = <code>1</code> in localStorage after the tip is seen or dismissed.</li>
+        <li><b>Copy email</b> and <b>Copy slip link</b> write to your clipboard only when you press them.</li>
+        <li>External links open in a new tab with <code>rel="noreferrer"</code>.</li>
+      </ul>
+    </section>
+
+    <section id="develop">
+      <h2>Deploy and development</h2>
+      <p>Pushing to <code>main</code> runs a GitHub Actions workflow on Node 22 that installs, tests, type-checks, builds and publishes <code>dist/</code> to GitHub Pages at <code>/portfolio/</code>.</p>
+      <div class="flow">
+        <div class="step"><span class="k">1</span><b>npm ci</b><span>Install locked dependencies.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">2</span><b>npm test</b><span>Vitest with jsdom.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">3</span><b>npm run typecheck</b><span>App and modes configs.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">4</span><b>npm run build</b><span>Type-check, then Vite build.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="k">5</span><b>Verify</b><span>Icons, social card, CV and assets present; no CNAME; asset paths under <code>/portfolio/</code>.</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Test file</th><th>Covers</th></tr></thead>
+        <tbody>
+          <tr><td><code>tests/modes.test.ts</code></td><td>Switching in place, stylesheet and pane toggling, address updates, the event and the M key, deep links.</td></tr>
+          <tr><td><code>tests/mode-designs.test.ts</code></td><td>BLAST hits, the codon translator, the project list, building a slip and the courts.</td></tr>
+          <tr><td><code>tests/interactions.test.tsx</code></td><td>The Boring page: gallery search and layouts, project dialogs and focus, the research section, and copying the email.</td></tr>
+          <tr><td><code>tests/build-contract.test.ts</code></td><td>Only the real source files compile; every project link and screenshot is unique and present.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Local work: <code>npm ci</code>, then <code>npm run dev</code> for a dev server or <code>npm run build</code> and <code>npm run preview</code>.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Limits and FAQ</h2>
+      <ul>
+        <li>The page needs JavaScript; without it only a short notice shows.</li>
+        <li>The genome map, BLAST score, odds and dN/dS slider are illustrations. They are not real annotations, real alignment scores or real analysis.</li>
+        <li>The "Plain version" link inside a themed mode is fixed to <code>/portfolio/</code>; when the mode runs inside the portfolio it switches in place instead.</li>
+        <li>Mode switches replace the address rather than adding history, so Back leaves the page instead of going to the previous mode.</li>
+      </ul>
+      <details class="faq"><summary>Why does the first switch take a moment?</summary><p>Research and Sports are downloaded the first time you open them. Later switches reuse what is already loaded.</p></details>
+      <details class="faq"><summary>Pressing M does nothing.</summary><p>The shortcut is ignored while a text box or select has focus, and when Ctrl, Alt or Cmd is held. Click elsewhere on the page and try again.</p></details>
+      <details class="faq"><summary>How do I share one mode?</summary><p>Copy the address while in that mode; it ends in <code>?mode=research</code> or <code>?mode=sports</code>. In Sports, the slip is included too.</p></details>
+      <details class="faq"><summary>Can I bet on the lines?</summary><p>No. The odds are made from each project's name and the page says so; nothing on it takes a bet.</p></details>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">
+  <span>Portfolio · harsh.bet</span>
+  <a href="../">Back to Portfolio</a>
+  <a href="https://github.com/Harsh4873/portfolio">Source on GitHub</a>
+</div></footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav.toc details'),secs=[].slice.call(document.querySelectorAll('main section[id]'));
+  secs.forEach(function(s,i){
+    var h=s.querySelector('h2');if(!h)return;
+    if(!h.querySelector('.n')){var n=document.createElement('span');n.className='n';n.textContent=String(i+1).padStart(2,'0');h.prepend(n)}
+    var a=document.createElement('a');a.href='#'+s.id;a.textContent=h.textContent.replace(/^\d+/,'').trim();nav.appendChild(a);
+  });
+  if(matchMedia('(max-width:900px)').matches)nav.open=false;
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&matchMedia('(max-width:900px)').matches)nav.open=false});
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>

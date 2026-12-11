@@ -285,6 +285,7 @@ function SiteFooter() {
     <footer className="site-footer">
       <a href="/">harsh.bet</a>
       <a href="/apps/">Apps</a>
+      <a href={`${import.meta.env.BASE_URL}documentation/`}>Docs</a>
       <a href="#start">Back to top</a>
     </footer>
   );
