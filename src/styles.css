@@ -311,3 +311,11 @@ summary::-webkit-details-marker { display: none; }
   .gallery-card { break-inside: avoid; }
   .gallery-image img { aspect-ratio: 16 / 9; }
 }
+
+.mode-teaser { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 22px 0 0; font-size: 13px; color: var(--muted); }
+.mode-chip { appearance: none; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 14px 6px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+.mode-chip::before { content: ""; width: 14px; height: 14px; border-radius: 50%; }
+.mode-chip-research::before { background: radial-gradient(circle, #0b0f14 0 30%, #f0c75e 32% 58%, #0b0f14 60%); }
+.mode-chip-sports::before { background: #e8762b; box-shadow: inset 0 0 0 1px #5a2a0c; background-image: linear-gradient(#5a2a0c, #5a2a0c), linear-gradient(90deg, #5a2a0c, #5a2a0c); background-size: 100% 1.5px, 1.5px 100%; background-position: center; background-repeat: no-repeat; }
+.mode-chip:hover { transform: translateY(-1px); border-color: var(--accent); }
+.mode-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
