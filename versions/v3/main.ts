@@ -178,7 +178,7 @@ function neofetch(): Line[] {
     ['Organism', 'M. tuberculosis H37Rv'],
     ['Methods', 'Bayesian dN/dS, TnSeq, codeml'],
     ['Projects', `${works.length} (ls projects)`],
-    ['Uptime', news[0] ? `latest: ${news[0].title}` : ''],
+    ['Latest', news[0] ? `${news[0].title} (${news[0].date})` : ''],
   ];
   return info.map(([key, value], index) => h('span', {},
     h('span', { class: 'art' }, (art[index] ?? '').padEnd(22)),
