@@ -393,7 +393,7 @@ export function mount(app: HTMLElement, options: MountOptions = {}) {
           h('h2', { id: 'research' }, 'Research'),
           h('p', {}, profile.researchLead),
           researchStudies.map((study) => h('div', { class: 'study' }, h('h3', {}, study.heading), h('p', {}, study.copy))),
-          h('p', { class: 'ms' }, h('span', { class: 'pill' }, manuscript.status), ` ${manuscript.authors} ${manuscript.title}`),
+          h('p', { class: 'ms' }, h('span', { class: 'pill' }, manuscript.status), ` ${manuscript.authors} ${manuscript.title} `, h('a', { href: manuscript.link.href, ...externalAttrs(manuscript.link.href) }, manuscript.link.label)),
           h('ul', { class: 'code' }, researchCode.map((item) => h('li', {}, h('a', { href: item.href, ...externalAttrs(item.href) }, item.name), ` — ${item.copy}`))),
         ),
         h('section', { 'aria-labelledby': 'omega' },

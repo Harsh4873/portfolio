@@ -79,7 +79,7 @@ export const profile = {
     },
     {
       program: 'M.S. in Computer Science',
-      detail: 'Expected 2028',
+      detail: 'Expected May 2028',
     },
   ] satisfies Education[],
   links: [
@@ -119,7 +119,7 @@ export const news: NewsItem[] = [
   {
     date: 'Spring 2026',
     kind: 'Teaching',
-    title: 'Teaching assistant, CS 111',
+    title: 'Teaching assistant, CSCE 111',
     copy: 'Supported students learning Java and object-oriented programming.',
   },
   {
@@ -143,9 +143,10 @@ export const news: NewsItem[] = [
 ];
 
 export const manuscript = {
-  status: 'In preparation',
-  authors: 'Dave, H., Shatby, A., Smith, M., and Ioerger, T.',
+  status: 'Preprint, under review',
+  authors: 'Dave, H., Shatby, A., Smith, M., and Ioerger, T. R.',
   title: 'Differential Bayesian analysis of genomic sequences identifies M. tuberculosis genes under positive selection in TB patients with diabetes.',
+  link: { label: 'Read it on bioRxiv', href: 'https://doi.org/10.64898/2026.12.06.771756' },
 };
 
 export interface ResearchCode {
@@ -254,7 +255,7 @@ export const experiences: Experience[] = [
   },
   {
     period: 'Spring 2026',
-    role: 'Teaching Assistant, CS 111',
+    role: 'Teaching Assistant, CSCE 111',
     organization: 'Texas A&M University',
     kind: 'Teaching',
     summary:

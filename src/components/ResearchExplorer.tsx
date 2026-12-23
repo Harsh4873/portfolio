@@ -15,7 +15,7 @@ export default function ResearchExplorer() {
       </div>
       <article className="manuscript">
         <p className="eyebrow">{manuscript.status}</p>
-        <p>{manuscript.authors} {manuscript.title}</p>
+        <p>{manuscript.authors} {manuscript.title} <a href={manuscript.link.href} target="_blank" rel="noreferrer">{manuscript.link.label}</a></p>
       </article>
       <details className="research-methods detail-panel">
         <summary>Research software &amp; methods <span aria-hidden="true">+</span></summary>

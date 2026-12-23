@@ -95,9 +95,10 @@ describe('Research', () => {
   it('shows the manuscript and the analysis repositories, without topic tabs', () => {
     act(() => root.render(<ResearchExplorer />));
     expect(container.querySelector('[role="tab"]')).toBeNull();
-    expect(container.textContent).toContain('In preparation');
+    expect(container.textContent).toContain('Preprint, under review');
     expect(container.textContent).toContain('Shatby, A., Smith, M., and Ioerger, T.');
     const links = [...container.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+    expect(links).toContain('https://doi.org/10.64898/2026.12.06.771756');
     expect(links).toContain('https://github.com/ioerger/TB_diabetes_positive_selection');
     expect(links).toContain('https://orca2.tamu.edu/U19/');
     expect(links).toContain('https://harsh.bet/genes/');
