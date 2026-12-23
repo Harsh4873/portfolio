@@ -24,8 +24,7 @@ function oddsFor(title: string) {
 const leagueCode: Record<Group, string> = {
   Research: 'RSRCH',
   Models: 'MODEL',
-  Study: 'STUDY',
-  Everyday: 'DAILY',
+  Campus: 'CAMPUS',
   'Team builds': 'TEAM',
 };
 
@@ -99,9 +98,9 @@ function openDetail(id: string) {
   const close = h('button', { type: 'button', class: 'btn ghost close' }, 'Close');
   close.addEventListener('click', () => detail.close());
   detail.replaceChildren(
-    h('p', { class: 'eyebrow' }, `${leagueCode[work.group]}${work.kicker ? ` · ${work.kicker}` : ''}`),
+    h('p', { class: 'eyebrow' }, leagueCode[work.group]),
     h('h3', {}, work.title),
-    h('img', { src: work.image, alt: `${work.title} screenshot`, loading: 'lazy' }),
+    work.image ? h('img', { src: work.image, alt: work.imageAlt ?? '', loading: 'lazy' }) : '',
     h('p', {}, work.summary),
     h('p', { class: 'dim' }, work.detail),
     h('p', { class: 'mono' }, work.tools.join(' · ')),
@@ -155,10 +154,10 @@ search.addEventListener('input', () => {
 const leaders = [
   { value: '922', label: 'clinical isolates compared', note: 'TB and diabetes study' },
   { value: '4,018', label: 'H37Rv genes catalogued', note: 'MtbScope' },
-  { value: '288', label: 'stats and TB lessons', note: 'Simplfy' },
+  { value: '10,000', label: 'simulations of each game', note: 'Simulator' },
   { value: '1st', label: 'Tidal Hackathon', note: 'Alpha' },
-  { value: '2nd / 50', label: 'TAMU Datathon', note: 'AI investigation' },
-  { value: `${works.length}`, label: 'projects shipped', note: 'on this board' },
+  { value: '2nd / 50', label: 'TAMU Datathon', note: 'Prompt engineering' },
+  { value: `${works.length}`, label: 'projects', note: 'on this board' },
 ];
 
 // ---------- box score ----------

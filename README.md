@@ -1,15 +1,15 @@
 # Portfolio
 
-The source for Harsh Dave's personal site, published at `harsh.bet`. A single-page portfolio covering experience, research, projects, and background.
+The source for Harsh Dave's personal site, published at `harsh.bet`: research, work, projects, and contact details on one page.
 
 ## Structure
 
-- `src/content.ts` — all page content (experience, research, projects) in typed data
-- `src/App.tsx` — the view and layout
-- `src/styles.css` — styling and light/dark themes
-- `public/DROP-IMAGES.txt` — filenames for a portrait and project captures
+- `src/content.ts`: all page content, in typed data
+- `src/App.tsx` and `src/components/`: the page
+- `src/styles.css`: styles
+- `public/project-captures/`: one picture per project, drawn from its own data where it has some. `public/DROP-IMAGES.txt` lists the file names.
 
-Content is data-driven: edit `src/content.ts` to update what the site shows.
+To change what the site says, edit `src/content.ts`.
 
 ## Modes
 

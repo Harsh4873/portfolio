@@ -1,7 +1,6 @@
 import {
   coursework,
   experiences,
-  labProjects,
   manuscript,
   news,
   profile,
@@ -9,67 +8,65 @@ import {
   researchCode,
   researchStudies,
   sports,
+  teamProjects,
 } from '../src/content';
 
 export { coursework, experiences, manuscript, news, profile, researchCode, researchStudies, sports };
 
-export type Group = 'Research' | 'Models' | 'Study' | 'Everyday' | 'Team builds';
+export type Group = 'Research' | 'Models' | 'Campus' | 'Team builds';
 
 export interface Work {
   id: string;
   title: string;
   href?: string;
-  image: string;
+  image?: string;
+  imageAlt?: string;
   summary: string;
   detail: string;
   tools: string[];
   group: Group;
-  kicker?: string;
 }
 
 const groupOf: Record<string, Group> = {
   MtbScope: 'Research',
-  Research: 'Research',
-  Radar: 'Research',
-  Simplfy: 'Study',
-  Quizlet: 'Study',
-  'Degree Canvas': 'Study',
+  'Paper reader': 'Research',
+  Simulator: 'Models',
   PickLedger: 'Models',
   ShotLab: 'Models',
+  Radar: 'Campus',
 };
 
 function slug(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
-const groupRank: Record<Group, number> = { Research: 0, Models: 1, Study: 2, Everyday: 3, 'Team builds': 4 };
+const groupRank: Record<Group, number> = { Research: 0, Models: 1, Campus: 2, 'Team builds': 3 };
 
 // Ordered by area so research leads; the sort is stable inside each area.
 export const works: Work[] = [
-  ...labProjects.map((item) => ({
+  ...projects.map((item) => ({
     id: slug(item.title),
     title: item.title,
     href: item.href,
     image: item.image,
+    imageAlt: item.imageAlt,
     summary: item.summary,
-    detail: item.question,
+    detail: item.detail,
     tools: item.tools,
-    group: groupOf[item.title] ?? 'Everyday',
+    group: groupOf[item.title] ?? 'Models',
   })),
-  ...projects.map((item) => ({
+  ...teamProjects.map((item) => ({
     id: slug(item.title),
     title: item.title,
     href: item.link,
-    image: item.capture,
     summary: item.summary,
-    detail: item.proof,
+    detail: item.kicker,
     tools: item.tools,
     group: 'Team builds' as Group,
-    kicker: item.kicker,
   })),
 ].sort((a, b) => groupRank[a.group] - groupRank[b.group]);
 
-export const groups: Group[] = ['Research', 'Models', 'Study', 'Everyday', 'Team builds'];
+export const groups: Group[] = ['Research', 'Models', 'Campus', 'Team builds'];
 
 export const links = profile.links;
 export const emailLink = links.find((link) => link.href.startsWith('mailto:'));

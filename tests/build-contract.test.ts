@@ -5,13 +5,13 @@ import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import {
   experiences,
-  labProjects,
   researchCode,
   manuscript,
   coursework,
   news,
   profile,
   projects,
+  teamProjects,
 } from '../src/content';
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,19 +53,20 @@ describe('Portfolio build contract', () => {
 });
 
 describe('Portfolio content contract', () => {
-  it('keeps every lab project address and capture unique and deployable', () => {
-    expect(labProjects.length).toBeGreaterThan(0);
-    expect(new Set(labProjects.map(({ href }) => href)).size).toBe(labProjects.length);
-    expect(new Set(labProjects.map(({ image }) => image)).size).toBe(labProjects.length);
+  it('keeps every project address and picture unique and deployable', () => {
+    expect(projects.length).toBeGreaterThan(0);
+    expect(new Set(projects.map(({ href }) => href)).size).toBe(projects.length);
+    expect(new Set(projects.map(({ image }) => image)).size).toBe(projects.length);
 
-    for (const project of labProjects) {
+    for (const project of projects) {
       expect(project.href).toMatch(/^\/[a-z0-9-]+\/$/);
       expect(project.image).toMatch(/^\/portfolio\/project-captures\/[a-z0-9-]+\.png$/);
       expect(existsSync(resolve(repository, 'public', project.image.replace('/portfolio/', '')))).toBe(true);
       expect([
         project.title,
         project.summary,
-        project.question,
+        project.detail,
+        project.imageAlt,
         ...project.tools,
       ].every(nonEmpty)).toBe(true);
     }
@@ -73,18 +74,18 @@ describe('Portfolio content contract', () => {
 
   it('keeps every rendered narrative collection populated and uniquely keyed', () => {
     expect(experiences.length).toBeGreaterThan(0);
-    expect(projects.length).toBeGreaterThan(0);
+    expect(teamProjects.length).toBeGreaterThan(0);
 
     expect(new Set(experiences.map(({ role, organization }) => `${role}\0${organization}`)).size)
       .toBe(experiences.length);
-    expect(new Set(projects.map(({ title }) => title)).size).toBe(projects.length);
-    expect(new Set(projects.map(({ capture }) => capture)).size).toBe(projects.length);
+    const titles = [...projects, ...teamProjects].map(({ title }) => title);
+    expect(new Set(titles).size).toBe(titles.length);
 
-    for (const project of projects) {
-      expect(project.capture).toMatch(/^\/portfolio\/other-captures\/[a-z0-9-]+\.png$/);
-      expect(existsSync(resolve(repository, 'public', project.capture.replace('/portfolio/', '')))).toBe(true);
-      expect([project.title, project.kicker, project.summary, project.proof, ...project.tools].every(nonEmpty)).toBe(true);
+    for (const project of teamProjects) {
+      expect([project.title, project.kicker, project.summary, ...project.tools].every(nonEmpty)).toBe(true);
+      expect(project.link === undefined || project.link.startsWith('https://')).toBe(true);
     }
+    expect(existsSync(resolve(repository, 'public', 'social-card.png'))).toBe(true);
     expect(existsSync(resolve(repository, 'public', 'portrait.jpg'))).toBe(true);
     expect(new Set(news.map(({ title }) => title)).size).toBe(news.length);
     expect(manuscript.title.length).toBeGreaterThan(0);

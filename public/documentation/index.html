@@ -167,7 +167,7 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
   <span class="eyebrow">Documentation</span>
   <h1>Portfolio</h1>
   <p class="lede">A personal site that shows the same research, work and projects in three switchable looks: a plain page, a genome map and a game-day board.</p>
-  <div class="meta"><span class="chip">harsh.bet/portfolio</span><span class="chip">Updated December 11, 2026</span></div>
+  <div class="meta"><span class="chip">harsh.bet/portfolio</span><span class="chip">Updated December 22, 2026</span></div>
 </div>
 
 <div class="wrap">
@@ -179,14 +179,14 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
       <h2>Overview</h2>
       <p class="sub">The portfolio is the owner's personal site: research, work history, projects and contact details on one page. The same content can be shown in three different looks, called modes. Every mode reads from one typed content file, so a change there shows up everywhere.</p>
       <div class="grid">
-        <div class="card"><div class="ico">📄</div><h4>Boring mode</h4><p>The default. A plain, fast React page with a side rail, a research section, work history, a searchable project gallery and contact details.</p></div>
-        <div class="card"><div class="ico">🧬</div><h4>Research mode</h4><p>Projects drawn as genes on a circular bacterial genome map, with a BLAST-style search, a codon translator and a dN/dS explainer.</p></div>
-        <div class="card"><div class="ico">🏀</div><h4>Sports mode</h4><p>A game-day board: projects as betting lines, a shareable "slip", a career box score and two drawn courts.</p></div>
-        <div class="card"><div class="ico">🔀</div><h4>Mode switch</h4><p>A floating button at the bottom right, the <b>M</b> key, two chips on the Boring page, or a link with <code>?mode=</code>.</p></div>
+        <div class="card"><h4>Boring mode</h4><p>The default. A plain, fast React page with a side rail, a research section, work history, projects and contact details.</p></div>
+        <div class="card"><h4>Research mode</h4><p>Projects drawn as genes on a circular bacterial genome map, with a BLAST-style search, a codon translator and a dN/dS explainer.</p></div>
+        <div class="card"><h4>Sports mode</h4><p>A game-day board: projects as betting lines, a shareable "slip", a career box score and two drawn courts.</p></div>
+        <div class="card"><h4>Mode switch</h4><p>A floating button at the bottom right, the <b>M</b> key, two chips on the Boring page, or a link with <code>?mode=</code>.</p></div>
       </div>
       <div class="grid">
         <div class="card"><div class="stat">3</div><small>modes sharing one content file</small></div>
-        <div class="card"><div class="stat">20</div><small>projects on every mode (15 own builds, 5 team builds)</small></div>
+        <div class="card"><div class="stat">11</div><small>projects on every mode (6 own builds, 5 team builds)</small></div>
         <div class="card"><div class="stat">M</div><small>key that cycles the modes</small></div>
         <div class="card"><div class="stat">1</div><small>value kept in the browser (whether the mode tip was seen)</small></div>
       </div>
@@ -196,7 +196,7 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
       <h2>How to use it</h2>
       <p class="sub">The page opens in Boring mode unless the address names another mode. Switching never reloads the page.</p>
       <div class="flow">
-        <div class="step"><span class="k">Open</span><b>Boring page</b><span>Read, search projects, open details.</span></div>
+        <div class="step"><span class="k">Open</span><b>Boring page</b><span>Read, open a project, get in touch.</span></div>
         <div class="arrow">→</div>
         <div class="step"><span class="k">Switch</span><b>Pick a mode</b><span>Button, chip, or press M.</span></div>
         <div class="arrow">→</div>
@@ -231,10 +231,10 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
       <div class="tbl"><table>
         <thead><tr><th>Section</th><th>Anchor</th><th>What it shows</th></tr></thead>
         <tbody>
-          <tr><td>Profile</td><td><code>#start</code></td><td>Role, degree line, a one-line research summary, the mode chips, quick links (Resume, CV, GitHub, Email) and a portrait.</td></tr>
-          <tr><td>Research</td><td><code>#research</code></td><td>Current studies, a manuscript status line with a link to the preprint, a collapsible list of research software and methods, and this term's coursework as expandable cards.</td></tr>
+          <tr><td>Profile</td><td><code>#start</code></td><td>Degree line, a short research and software summary, a link to the preprint, the mode chips, quick links (Resume, CV, LinkedIn, GitHub, Email) and a portrait.</td></tr>
+          <tr><td>Research</td><td><code>#research</code></td><td>The preprint and its status, current studies, a collapsible list of research software and methods, and graduate coursework.</td></tr>
           <tr><td>Work</td><td><code>#experience</code></td><td>Each role with period, summary, tools and a "details" panel of highlights. A collapsed <b>Past updates</b> list sits at the end.</td></tr>
-          <tr><td>Projects</td><td><code>#projects</code></td><td>The project gallery (below).</td></tr>
+          <tr><td>Projects</td><td><code>#projects</code></td><td>Own projects and team projects (below).</td></tr>
           <tr><td>Contact</td><td><code>#about</code></td><td>A mail button, a <b>Copy email</b> button, education, other links and sports played.</td></tr>
         </tbody>
       </table></div>
@@ -245,13 +245,12 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
         <li>A <b>Skip to content</b> link is the first thing a keyboard user reaches.</li>
         <li>The footer links to the main site, the app list, this documentation, and back to the top.</li>
       </ul>
-      <h3>Project gallery</h3>
+      <h3>Projects</h3>
       <ul>
-        <li><b>Search</b> matches every word you type (all must appear) against the title, summary, description, context and tools. A clear button and a <b>Show all projects</b> button reset it.</li>
-        <li><b>Cards / List</b> switches the layout.</li>
-        <li><b>Read about it</b> or a tap on the screenshot opens a dialog with all screenshots (a strip to pick between them, and a link to the full image), detail sections, tool tags and an <b>Open project</b> link. A click outside the dialog closes it, and focus returns to the button that opened it.</li>
+        <li>Each project has one picture, drawn from its own data where it has some, a short description, the tools used, and a link that opens the app.</li>
+        <li>Team projects follow as a list, linked to Devpost where there is a page.</li>
+        <li>Smaller personal apps are left to the <a href="/apps/">apps page</a>.</li>
       </ul>
-      <div class="note"><b>Missing images</b><p>Every picture goes through a small component that tries a fallback image first and then shows a labelled empty slot, so a missing screenshot never breaks the layout.</p></div>
     </section>
 
     <section id="switching">
@@ -325,8 +324,8 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
       <p>With <i>n</i> projects, <i>m</i> roles and genome length <i>G</i>, each item gets an equal slot. Project <i>i</i> (counting from 0) and role <i>j</i> are placed at:</p>
       <div class="eq"><math display="block"><mtable><mtr><mtd><msub><mi>s</mi><mi>g</mi></msub><mo>=</mo><mfrac><mi>G</mi><mi>n</mi></mfrac><mo>,</mo><mspace width="1em"/><msub><mtext>start</mtext><mi>i</mi></msub><mo>=</mo><mi>i</mi><msub><mi>s</mi><mi>g</mi></msub><mo>+</mo><mn>0.12</mn><msub><mi>s</mi><mi>g</mi></msub><mo>,</mo><mspace width="1em"/><msub><mtext>end</mtext><mi>i</mi></msub><mo>=</mo><msub><mtext>start</mtext><mi>i</mi></msub><mo>+</mo><mn>0.74</mn><msub><mi>s</mi><mi>g</mi></msub></mtd></mtr><mtr><mtd><msub><mi>s</mi><mi>o</mi></msub><mo>=</mo><mfrac><mi>G</mi><mi>m</mi></mfrac><mo>,</mo><mspace width="1em"/><msub><mtext>start</mtext><mi>j</mi></msub><mo>=</mo><mi>j</mi><msub><mi>s</mi><mi>o</mi></msub><mo>+</mo><mn>0.05</mn><msub><mi>s</mi><mi>o</mi></msub><mo>,</mo><mspace width="1em"/><msub><mtext>end</mtext><mi>j</mi></msub><mo>=</mo><msub><mtext>start</mtext><mi>j</mi></msub><mo>+</mo><mn>0.9</mn><msub><mi>s</mi><mi>o</mi></msub></mtd></mtr><mtr><mtd><mi>θ</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>π</mi><mfrac><mi>p</mi><mi>G</mi></mfrac><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mtd></mtr></mtable></math><span class="cap">θ puts position 0 ("ori") at the top. Even-numbered projects go on the + strand, odd ones on the − strand; roles are placed in reverse of their listed order.</span></div>
       <ul>
-        <li>Each project gets a numbered locus tag (with a <code>c</code> suffix on the − strand) and its group colour: Research, Models, Study, Everyday or Team builds.</li>
-        <li>Hover shows a tooltip with the tag, title and coordinates. Click, Enter or Space selects the arc: the ring rotates the shorter way until that arc's midpoint is at the top, and an <b>Annotation</b> card shows product (summary), note, tools (or "GO-style terms" for roles), a screenshot and an open link.</li>
+        <li>Each project gets a numbered locus tag (with a <code>c</code> suffix on the − strand) and its group colour: Research, Models, Campus or Team builds.</li>
+        <li>Hover shows a tooltip with the tag, title and coordinates. Click, Enter or Space selects the arc: the ring rotates the shorter way until that arc's midpoint is at the top, and an <b>Annotation</b> card shows product (summary), note, tools (or "GO-style terms" for roles), a picture when there is one, and an open link.</li>
         <li>Colour chips above the map dim or restore each group's arcs, plus a "Work" chip for the roles.</li>
         <li>A wavy inner track is pure texture made from sine waves; it is not data.</li>
         <li><b>All N projects</b> lists every project by group with a count; picking one selects it on the map.</li>
@@ -358,7 +357,7 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
       <ul>
         <li><b>League tabs</b> filter by group: All, RSRCH, MODEL, STUDY, DAILY, TEAM.</li>
         <li><b>Search lines</b> filters by text in the title, summary and tools, together with the tab.</li>
-        <li>Tapping a project name opens a dialog with the league, screenshot, summary, detail, tools and an <b>Open project</b> button. A click on the backdrop closes it.</li>
+        <li>Tapping a project name opens a dialog with the league, picture, summary, detail, tools and an <b>Open project</b> button. A click on the backdrop closes it.</li>
       </ul>
       <h3>How the odds are made</h3>
       <p>Each line's odds come from its title alone, through a 32-bit FNV-1a hash <i>h</i>, so they never change unless the title does:</p>
@@ -374,18 +373,18 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
         <thead><tr><th>Export</th><th>Shape</th><th>Used by</th></tr></thead>
         <tbody>
           <tr><td><code>profile</code></td><td>Name, role, degree, one-line thesis, summary, lab and lab link, education list, links (Resume, CV, GitHub, email…), portrait, contact line</td><td>All modes</td></tr>
-          <tr><td><code>labProjects</code></td><td><code>LabProject</code>: title, href, image(s), summary, question, details, tools</td><td>Gallery, genes, board lines</td></tr>
-          <tr><td><code>projects</code></td><td><code>Project</code>: title, kicker, summary, proof, details, tools, capture, link</td><td>Gallery, genes, board lines</td></tr>
+          <tr><td><code>projects</code></td><td><code>Project</code>: title, href, image, imageAlt, summary, detail, tools</td><td>Projects, genes, board lines</td></tr>
+          <tr><td><code>teamProjects</code></td><td><code>TeamProject</code>: title, kicker, summary, tools, link</td><td>Projects, genes, board lines</td></tr>
           <tr><td><code>experiences</code></td><td><code>Experience</code>: period, role, organization, kind, summary, highlights, tools</td><td>Work list, operons, box score</td></tr>
           <tr><td><code>news</code></td><td><code>NewsItem</code>: date, kind, title, copy</td><td>Past updates, changelog, ticker</td></tr>
           <tr><td><code>researchStudies</code>, <code>manuscript</code>, <code>researchCode</code></td><td>Study headings and copy, a status line, software links</td><td>Research sections, scorebug</td></tr>
-          <tr><td><code>coursework</code>, <code>courseworkTerm</code></td><td><code>Course</code>: code, title, description, topics</td><td>Boring research section</td></tr>
+          <tr><td><code>coursework</code></td><td><code>Course</code>: code, title, term</td><td>Boring research section</td></tr>
           <tr><td><code>sports</code></td><td>List of sports</td><td>Contact, courts, scouting report</td></tr>
         </tbody>
       </table></div>
       <h3>From content to "works"</h3>
       <p><code>modes/shared.ts</code> merges own projects and team projects into one <code>works</code> list used by both themed modes. Each gets a URL-safe id from its title (used in slip links) and a group: a small title-to-group table picks Research, Models or Study; any other own project is Everyday; every team project is Team builds. The list is sorted by group in that order, keeping the written order inside each group.</p>
-      <div class="note"><b>Editing</b><p>To change what the site says, edit <code>src/content.ts</code>. Screenshots go in <code>public/project-captures/</code> and <code>public/other-captures/</code>; tests check that each one exists.</p></div>
+      <div class="note"><b>Editing</b><p>To change what the site says, edit <code>src/content.ts</code>. Pictures go in <code>public/project-captures/</code>; tests check that each one exists.</p></div>
     </section>
 
     <section id="architecture">
@@ -436,8 +435,8 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe
         <tbody>
           <tr><td><code>tests/modes.test.ts</code></td><td>Switching in place, stylesheet and pane toggling, address updates, the event and the M key, deep links.</td></tr>
           <tr><td><code>tests/mode-designs.test.ts</code></td><td>BLAST hits, the codon translator, the project list, building a slip and the courts.</td></tr>
-          <tr><td><code>tests/interactions.test.tsx</code></td><td>The Boring page: gallery search and layouts, project dialogs and focus, the research section, and copying the email.</td></tr>
-          <tr><td><code>tests/build-contract.test.ts</code></td><td>Only the real source files compile; every project link and screenshot is unique and present.</td></tr>
+          <tr><td><code>tests/interactions.test.tsx</code></td><td>The Boring page: the project list, the research section, and copying the email.</td></tr>
+          <tr><td><code>tests/build-contract.test.ts</code></td><td>Only the real source files compile; every project link and picture is unique and present.</td></tr>
         </tbody>
       </table></div>
       <p>Local work: <code>npm ci</code>, then <code>npm run dev</code> for a dev server or <code>npm run build</code> and <code>npm run preview</code>.</p>

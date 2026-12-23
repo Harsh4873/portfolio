@@ -21,8 +21,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const groupColor: Record<Group, string> = {
   Research: '#f0c75e',
   Models: '#5ad1c4',
-  Study: '#9b8cff',
-  Everyday: '#ff8f70',
+  Campus: '#ff8f70',
   'Team builds': '#7cc0ff',
 };
 
@@ -41,6 +40,7 @@ interface Locus {
   lane: number;
   group?: Group;
   image?: string;
+  imageAlt?: string;
   period?: string;
   extra?: string;
 }
@@ -65,6 +65,7 @@ works.forEach((work, index) => {
     lane: index % 2,
     group: work.group,
     image: work.image,
+    imageAlt: work.imageAlt,
   });
 });
 const operonSlot = GENOME / experiences.length;
@@ -218,7 +219,7 @@ function select(tag: string, scroll = false) {
       h('dt', {}, 'note'), h('dd', {}, locus.note),
       h('dt', {}, locus.kind === 'gene' ? 'tools' : 'GO-style terms'), h('dd', { class: 'terms' }, locus.terms.map((term) => h('span', {}, term))),
     ),
-    locus.image ? h('img', { src: locus.image, alt: `${locus.title} screenshot`, loading: 'lazy' }) : null,
+    locus.image ? h('img', { src: locus.image, alt: locus.imageAlt ?? '', loading: 'lazy' }) : null,
     locus.href ? h('a', { class: 'open', href: locus.href, ...externalAttrs(locus.href) }, `Open ${locus.title} →`) : null,
   ));
   if (scroll) card.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });

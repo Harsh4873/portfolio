@@ -2,7 +2,8 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import ProjectGallery, { filterProjects } from '../src/components/ProjectGallery';
+import ProjectGallery from '../src/components/ProjectGallery';
+import { projects, teamProjects } from '../src/content';
 import ResearchExplorer from '../src/components/ResearchExplorer';
 import Contact from '../src/components/Contact';
 
@@ -14,87 +15,35 @@ beforeEach(() => {
   container = document.createElement('div');
   document.body.append(container);
   root = createRoot(container);
-  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { configurable: true, value: function (this: HTMLDialogElement) { this.open = true; } });
-  Object.defineProperty(HTMLDialogElement.prototype, 'close', { configurable: true, value: function (this: HTMLDialogElement) {
-    this.open = false;
-    this.dispatchEvent(new Event('close'));
-  } });
 });
 
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
-  document.body.style.overflow = '';
   vi.restoreAllMocks();
 });
 
-function click(element: Element | null) {
-  expect(element).not.toBeNull();
-  act(() => (element as HTMLElement).click());
-}
-
-function search(value: string) {
-  const input = container.querySelector('input')!;
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
-  act(() => {
-    setter.call(input, value);
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-}
-
-describe('Project browsing', () => {
-  it('matches all search words across names, descriptions, and tools', () => {
-    expect(filterProjects('  REACT genomics ').map(project => project.title)).toEqual(['MtbScope']);
-    expect(filterProjects('')).toHaveLength(20);
-    expect(filterProjects('unmatched-project-name')).toEqual([]);
-  });
-
-  it('switches layouts, reports empty results, and restores the project list', () => {
+describe('Projects', () => {
+  it('shows every project with its picture, a link, and what the picture says', () => {
     act(() => root.render(<ProjectGallery />));
-    expect(container.querySelectorAll('.gallery-card')).toHaveLength(20);
-    click(container.querySelectorAll('.view-switch button')[1]);
-    expect(container.querySelector('.project-gallery')?.getAttribute('data-layout')).toBe('list');
-    search('unmatched-project-name');
-    expect(container.querySelectorAll('.gallery-card')).toHaveLength(0);
-    expect(container.querySelector('[role="status"]')?.textContent).toBe('0 of 20 projects');
-    click(container.querySelector('.gallery-empty button'));
-    expect(container.querySelectorAll('.gallery-card')).toHaveLength(20);
+    const cards = [...container.querySelectorAll('.project')];
+    expect(cards.map((card) => card.querySelector('h3')?.textContent)).toEqual(projects.map(({ title }) => title));
+    cards.forEach((card, index) => {
+      expect(card.querySelector('a')?.getAttribute('href')).toBe(projects[index].href);
+      expect(card.querySelector('img')?.getAttribute('alt')).toBe(projects[index].imageAlt);
+    });
   });
 
-  it('opens project details and restores focus and scrolling when closed', () => {
-    document.body.style.overflow = 'scroll';
+  it('lists team projects and points to the smaller apps', () => {
     act(() => root.render(<ProjectGallery />));
-    const trigger = container.querySelector<HTMLButtonElement>('[aria-label="Read about MtbScope"]')!;
-    trigger.focus();
-    click(trigger);
-    const dialog = container.querySelector('dialog')!;
-    expect(dialog.open).toBe(true);
-    expect(dialog.querySelector('h2')?.textContent).toBe('MtbScope');
-    expect(dialog.querySelectorAll('.dialog-sections section')).toHaveLength(3);
-    expect(document.activeElement).toBe(dialog.querySelector('.dialog-close'));
-    expect(document.body.style.overflow).toBe('hidden');
-    expect(dialog.querySelector('.solid-button')?.getAttribute('href')).toBe('/genes/');
-    click(dialog.querySelector('.dialog-close'));
-    expect(dialog.open).toBe(false);
-    expect(document.body.style.overflow).toBe('scroll');
-    expect(document.activeElement).toBe(trigger);
-  });
-
-  it('handles the native dialog close event and can open another project', () => {
-    act(() => root.render(<ProjectGallery />));
-    click(container.querySelector('[aria-label="Read about Research"]'));
-    act(() => container.querySelector('dialog')!.close());
-    expect(document.body.style.overflow).toBe('');
-    click(container.querySelector('[aria-label="Read about Radar"]'));
-    expect(container.querySelector('#project-dialog-title')?.textContent).toBe('Radar');
-    click(container.querySelector('.dialog-close'));
+    expect([...container.querySelectorAll('.team-list h4')].map((node) => node.textContent)).toEqual(teamProjects.map(({ title }) => title));
+    expect(container.querySelector('.project-note a')?.getAttribute('href')).toBe('/apps/');
   });
 });
 
 describe('Research', () => {
-  it('shows the manuscript and the analysis repositories, without topic tabs', () => {
+  it('shows the manuscript, the analysis repositories, and coursework', () => {
     act(() => root.render(<ResearchExplorer />));
-    expect(container.querySelector('[role="tab"]')).toBeNull();
     expect(container.textContent).toContain('Preprint, under review');
     expect(container.textContent).toContain('Shatby, A., Smith, M., and Ioerger, T.');
     const links = [...container.querySelectorAll('a')].map((link) => link.getAttribute('href'));
@@ -104,6 +53,7 @@ describe('Research', () => {
     expect(links).toContain('https://harsh.bet/genes/');
     expect(links).toContain('https://github.com/danny-wilson/genomegaMap');
     expect(links).toContain('https://github.com/abacus-gene/paml');
+    expect(container.querySelector('.coursework')?.textContent).toContain('Computer-Human Interaction');
   });
 });
 

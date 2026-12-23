@@ -1,22 +1,13 @@
 Portrait
   public/portrait.jpg
 
-Lab systems
-  public/project-captures/pickledger.png
+Projects (1600 x 1000)
   public/project-captures/mtbscope.png
-  public/project-captures/sift.png          (Recall)
-  public/project-captures/daymark.png
-  public/project-captures/slate.png
-  public/project-captures/fare.png
-  public/project-captures/gym.png
-  public/project-captures/notes.png
+  public/project-captures/paper-reader.png
+  public/project-captures/simulator.png
+  public/project-captures/pickledger.png
   public/project-captures/shotlab.png
-  public/project-captures/degree.png
   public/project-captures/radar.png
 
-Other work
-  public/other-captures/alpha.png
-  public/other-captures/pos.png
-  public/other-captures/datathon.png
-  public/other-captures/sign-sense.png
-  public/other-captures/proffinder.png
+Link preview (1200 x 630)
+  public/social-card.png

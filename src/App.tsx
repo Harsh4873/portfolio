@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import {
   experiences,
+  manuscript,
   news,
   profile,
   type Experience,
@@ -164,11 +165,11 @@ function ExperienceEntry({ experience }: { experience: Experience }) {
       </div>
       <div className="experience-copy">
         <p>{experience.summary}</p>
-        <small>{experience.tools.join(' · ')}</small>
+        <small>{experience.tools.join(', ')}</small>
       </div>
       <div className="experience-details">
         <details className="detail-panel">
-          <summary>Read more <span aria-hidden="true">+</span></summary>
+          <summary>Details</summary>
           <div className="detail-panel-inner experience-detail-inner">
             <ul>
               {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
@@ -182,11 +183,7 @@ function ExperienceEntry({ experience }: { experience: Experience }) {
 
 function NewsList() {
   return (
-    <section className="news-section" aria-labelledby="news-heading">
-      <div className="news-heading">
-        <p className="section-code">News</p>
-        <h2 id="news-heading">Recent</h2>
-      </div>
+    <section className="news-section" aria-label="Past updates">
       <ol className="news-list">
         {news.map((item) => (
           <li key={item.title}>
@@ -225,20 +222,18 @@ function ModeTeaser() {
 function PortfolioPage() {
   return (
     <>
-      <div className="page-topline"><span>Research & software</span><a href="#projects">Explore the work <span aria-hidden="true">↘</span></a></div>
       <section className="profile-intro" id="start" aria-labelledby="profile-heading">
         <div className="profile-copy">
-          <p className="section-code">{profile.role}</p>
           <h1 id="profile-heading">{profile.name}</h1>
           <p className="profile-degree">{profile.degree}</p>
           <p className="profile-summary"><WithOrganism text={profile.thesis} /></p>
           <p className="profile-aside">{profile.summary}</p>
-          <nav className="hero-actions" aria-label="Explore portfolio">
-            <a className="primary-action" href="#research">Explore research <span aria-hidden="true">↗</span></a>
-          </nav>
+          <div className="hero-actions">
+            <a className="primary-action" href={manuscript.link.href} target="_blank" rel="noreferrer">Read the preprint</a>
+          </div>
           <ModeTeaser />
           <nav className="profile-links" aria-label="Profile links">
-            {profile.links.filter(link => ['Resume', 'CV', 'GitHub', 'Email'].includes(link.label)).map((link) => (
+            {profile.links.filter(link => ['Resume', 'CV', 'GitHub', 'LinkedIn', 'Email'].includes(link.label)).map((link) => (
               <a
                 href={link.href}
                 key={link.label}
@@ -263,12 +258,12 @@ function PortfolioPage() {
         <div className="experience-list">
           {experiences.map((experience) => <ExperienceEntry experience={experience} key={experience.role + experience.organization} />)}
         </div>
-        <details className="past-updates"><summary>Past updates <span aria-hidden="true">+</span></summary><NewsList /></details>
+        <details className="past-updates"><summary>Past updates</summary><NewsList /></details>
       </section>
 
       <section className="content-section projects-section" id="projects" aria-labelledby="projects-heading">
         <SectionHeading title="Projects" id="projects-heading" />
-        <p className="section-lede">Apps I have built for research, campus life, sports, training, and everyday use.</p>
+        <p className="section-lede">Apps I keep running and updating.</p>
         <ProjectGallery />
       </section>
 

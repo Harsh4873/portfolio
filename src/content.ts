@@ -8,19 +8,16 @@ export interface Experience {
   tools: string[];
 }
 
-export interface ProjectDetail {
+export interface Topic {
   heading: string;
   copy: string;
 }
 
-export interface Project {
+export interface TeamProject {
   title: string;
   kicker: string;
   summary: string;
-  proof: string;
-  details?: ProjectDetail[];
   tools: string[];
-  capture: string;
   link?: string;
 }
 
@@ -34,14 +31,13 @@ export interface ProfileLink {
   href: string;
 }
 
-export interface LabProject {
+export interface Project {
   title: string;
   href: string;
   image: string;
-  images?: string[];
+  imageAlt: string;
   summary: string;
-  question: string;
-  details?: ProjectDetail[];
+  detail: string;
   tools: string[];
 }
 
@@ -55,26 +51,25 @@ export interface NewsItem {
 export interface Course {
   code: string;
   title: string;
-  description: string;
-  topics: string[];
+  term: string;
 }
 
 export const profile = {
   name: 'Harsh Dave',
   mark: 'HD',
-  kicker: 'Computational genomics · software',
+  kicker: 'Computational genomics and software',
   role: 'Graduate research assistant',
-  degree: 'M.S. Computer Science, Texas A&M',
+  degree: 'M.S. student in Computer Science at Texas A&M. Research assistant in the Ioerger Lab.',
   thesis:
     'I use statistical models and genomic data to study how tuberculosis bacteria evolve and respond to antibiotics.',
   summary:
-    'I also build software for reading papers, exploring genes, studying, and keeping up with everyday tasks.',
+    'I also build software: a browser for tuberculosis genes, a paper reader, and sports forecasts that get graded in public.',
   advisor: 'Thomas R. Ioerger',
   lab: 'Ioerger Lab, Texas A&M University',
   labHref: 'https://people.engr.tamu.edu/ioerger/index.html',
   education: [
     {
-      program: 'B.S. in Computer Science and Statistics, 2026',
+      program: 'B.S. in Computer Science and B.S. in Statistics, 2026',
       detail: 'Summa Cum Laude',
     },
     {
@@ -94,51 +89,51 @@ export const profile = {
   portraitFallback: '/portfolio/portrait.svg',
   researchLead:
     'My work in the Ioerger Lab focuses on positive selection and antibiotic response in Mycobacterium tuberculosis. I build analysis pipelines to compare selection across bacterial lineages and patient cohorts, and model gene fitness under rifampicin treatment.',
-  contact: 'Interested in the research or something I’ve built? I’m happy to talk.',
+  contact: 'Email is the best way to reach me.',
 };
 
 export const news: NewsItem[] = [
   {
-    date: '2026',
-    kind: 'Software',
-    title: 'More tools on harsh.bet',
-    copy: 'Added study, recipe, and timer apps next to the research and personal tools.',
+    date: 'Dec 2026',
+    kind: 'Research',
+    title: 'Tuberculosis and diabetes preprint',
+    copy: 'First-author paper with Shatby, Smith, and Ioerger, posted to bioRxiv and under review.',
   },
   {
     date: 'Jun 2026',
     kind: 'Lab',
-    title: 'Graduate assistant, Ioerger Lab',
-    copy: 'Started computational work on M. tuberculosis gene function, TnSeq, and related bioinformatics in the Ioerger Lab.',
+    title: 'Joined the Ioerger Lab',
+    copy: 'Graduate research assistant in computational genomics.',
   },
   {
-    date: '2026',
+    date: 'May 2026',
     kind: 'Degree',
-    title: 'B.S. Computer Science and Statistics',
-    copy: 'Completed the undergraduate degrees Summa Cum Laude and began the M.S. in Computer Science.',
+    title: 'B.S. degrees in Computer Science and Statistics',
+    copy: 'Summa Cum Laude. Started the M.S. in Computer Science afterward.',
   },
   {
     date: 'Spring 2026',
     kind: 'Teaching',
     title: 'Teaching assistant, CSCE 111',
-    copy: 'Supported students learning Java and object-oriented programming.',
+    copy: 'Java and object-oriented programming.',
   },
   {
     date: 'Aug – Dec 2025',
     kind: 'Engineering',
     title: 'Amazon-sponsored capstone',
-    copy: 'Built a breach-intelligence platform spanning ingestion, search, graph relationships, and analyst views.',
+    copy: 'A breach-data platform built with two teammates.',
+  },
+  {
+    date: '2025',
+    kind: 'Hackathon',
+    title: 'Alpha, 1st place at Tidal Hackathon',
+    copy: 'A math-learning app that calls several AI models and math tools.',
   },
   {
     date: '2024',
     kind: 'Hackathon',
-    title: 'Alpha · Tidal Hackathon, 1st place',
-    copy: 'A math-learning app with interactive explanations and visualizations.',
-  },
-  {
-    date: '2024',
-    kind: 'Hackathon',
-    title: 'TAMU Datathon, 2nd of 50 teams',
-    copy: 'Used web scraping and AI tools to investigate clues during the competition.',
+    title: '2nd of 50 teams at TAMU Datathon',
+    copy: 'A prompt-engineering challenge using web scraping and AI tools.',
   },
 ];
 
@@ -156,7 +151,7 @@ export interface ResearchCode {
   source?: { label: string; href: string };
 }
 
-export const researchStudies: ProjectDetail[] = [
+export const researchStudies: Topic[] = [
   {
     heading: 'Selection across lineages',
     copy: 'Compare lineages L1–L4 using Bayesian estimates of dN/dS, a measure of evolutionary selection. GenomegaMap posterior samples capture uncertainty in each estimate.',
@@ -205,31 +200,19 @@ export const researchCode: ResearchCode[] = [
   },
 ];
 
-export const courseworkTerm = 'Fall 2026 coursework';
-
 export const coursework: Course[] = [
-  {
-    code: 'CSCE 671',
-    title: 'Computer-Human Interaction',
-    description: 'Graduate study of how people use software, how interfaces are designed, and how to evaluate whether a design works.',
-    topics: ['Accessibility and inclusive design', 'Research methods and usability evaluation', 'Reading and discussing HCI research'],
-  },
-  {
-    code: 'CSCE 627',
-    title: 'Theory of Computability',
-    description: 'Formal models of computation and the limits of what algorithms can solve.',
-    topics: ['Finite automata and formal languages', 'Turing machines and decidability', 'Reductions and computational complexity'],
-  },
+  { code: 'CSCE 671', title: 'Computer-Human Interaction', term: 'Fall 2026' },
+  { code: 'CSCE 627', title: 'Theory of Computability', term: 'Fall 2026' },
 ];
 
 export const experiences: Experience[] = [
   {
     period: 'Jun 2026 - present',
     role: 'Graduate Assistant Research (Computational Genomics)',
-    organization: 'Ioerger Lab · Texas A&M University',
+    organization: 'Ioerger Lab, Texas A&M University',
     kind: 'Research',
     summary:
-      'Build computational workflows to study M. tuberculosis evolution across lineages and patient cohorts, alongside gene fitness under rifampicin treatment.',
+      'I compare M. tuberculosis genomes across lineages and patient groups, and model how genes respond to rifampicin.',
     highlights: [
       'Built Python pipelines for Bayesian dN/dS analysis with GenomegaMap across M. tuberculosis lineages L1–L4.',
       'Developed a Bayesian comparison pipeline using DPD (difference in posterior distributions) to estimate the probability of higher gene-level dN/dS in one cohort than the other, comparing 922 clinical isolates (178 from patients with diabetes; 744 without).',
@@ -241,15 +224,14 @@ export const experiences: Experience[] = [
   {
     period: 'Aug - Dec 2025',
     role: 'Software Engineering Capstone',
-    organization: 'Amazon-sponsored · Texas A&M University',
+    organization: 'Amazon-sponsored, Texas A&M University',
     kind: 'Applied AI',
     summary:
-      'Built a breach-intelligence platform with a three-person team, connecting automated ingestion, AI-assisted processing, search, graph relationships, and analyst-facing exploration.',
+      'With two teammates, built a platform that collects breach data, pulls out entities and threats with an LLM, and lets analysts search it.',
     highlights: [
-      'Worked on a three-person team to take Scrapy and Tor ingestion through LangChain and Gemini entity and threat processing.',
-      'Designed a multi-system data path spanning AWS S3, MongoDB, Elasticsearch, Redis, and AWS Neptune.',
-      'Delivered Streamlit and Kibana views for querying breach data by sector and geography.',
-      'Contributed to the architecture, implementation, and delivery of the platform.',
+      'Ran text collected with Scrapy and Tor through a LangChain and Gemini pipeline that extracts entities and labels threats.',
+      'Designed storage and search across AWS S3, MongoDB, Elasticsearch, Redis, and AWS Neptune.',
+      'Built Streamlit and Kibana views for querying breach data by sector and geography.',
     ],
     tools: ['Python', 'AWS', 'LangChain', 'Elasticsearch', 'MongoDB', 'AWS Neptune'],
   },
@@ -258,54 +240,47 @@ export const experiences: Experience[] = [
     role: 'Teaching Assistant, CSCE 111',
     organization: 'Texas A&M University',
     kind: 'Teaching',
-    summary:
-      'Supported students learning Java and object-oriented programming by turning abstract concepts, debugging patterns, and assignment feedback into practical next steps.',
+    summary: 'Helped students learn Java and object-oriented programming in lab, and reviewed their weekly work.',
     highlights: [
-      'Guided students through Java, object-oriented programming, and problem-solving fundamentals.',
-      'Reviewed weekly submissions with actionable, consistent feedback.',
-      'Explained bugs through questions and small code examples.',
+      'Worked through assignments and debugging with students.',
+      'Reviewed weekly submissions and explained bugs with questions and small code examples.',
     ],
-    tools: ['Java', 'Object-oriented programming', 'Mentorship', 'Code review'],
+    tools: ['Java', 'Object-oriented programming'],
   },
   {
     period: 'Jan - May 2025',
     role: 'Undergraduate Researcher',
-    organization: 'UrbanResilience.AI Lab · Texas A&M University',
-    kind: 'Data systems',
-    summary:
-      'Developed Python data workflows for air-quality and wildfire-response analysis, joining environmental sensor APIs, web data, and predictive modeling context.',
+    organization: 'UrbanResilience.AI Lab, Texas A&M University',
+    kind: 'Data',
+    summary: 'Built Python pipelines that combine air-quality sensor data with scraped wildfire data for Los Angeles.',
     highlights: [
-      'Joined Los Angeles air-quality APIs with scraped wildfire data before the modeling stage.',
-      'Built reusable scraping and preparation workflows for downstream modeling.',
+      'Joined air-quality APIs with scraped wildfire data ahead of the modeling stage.',
       'Handled differences in data formats, coverage, timing, and missing values.',
     ],
-    tools: ['Python', 'APIs', 'Web scraping', 'Predictive modeling'],
+    tools: ['Python', 'APIs', 'Web scraping'],
   },
   {
     period: 'May - Aug 2024',
     role: 'AI Engineering Intern',
-    organization: 'Videomagic · Remote',
-    kind: 'Product engineering',
-    summary:
-      'Worked across machine-learning workflow automation, deepfake-detection data, and backend systems, from data preparation to authenticated product APIs.',
+    organization: 'Videomagic, remote',
+    kind: 'Industry',
+    summary: 'Tested models that detect AI-generated video and built the APIs around them.',
     highlights: [
-      'Evaluated PyTorch and Hugging Face frame-level AI-video detection workflows and failure modes.',
+      'Evaluated PyTorch and Hugging Face video-detection models frame by frame to see where they failed.',
       'Built authenticated APIs with Feathers.js, MySQL, Knex, Auth0, and JWT.',
-      'Shipped AI features associated with a 15% lift in engagement while connecting model work to the data, API, and authentication around it.',
+      'Shipped AI features associated with a 15% lift in engagement.',
     ],
     tools: ['PyTorch', 'Hugging Face', 'TypeScript', 'MySQL', 'Auth0'],
   },
   {
-    period: 'Early undergraduate research',
+    period: 'Early undergraduate',
     role: 'Cloud Team Research Member',
-    organization: 'SpaceCraft VR · College Station, Texas',
-    kind: 'Cloud systems',
-    summary:
-      'Helped an eight-person research team automate cloud infrastructure for simulation work and build a secure React and TypeScript sandbox.',
+    organization: 'SpaceCraft VR, College Station',
+    kind: 'Cloud',
+    summary: 'Automated cloud infrastructure for simulation work on an eight-person research team.',
     highlights: [
-      'Automated cloud infrastructure and deployment work for the research platform.',
-      'Hardened access flows with Auth0 and clearer authentication boundaries.',
-      'Contributed to deployment and access control for the research platform.',
+      'Automated setup and deployment for the research platform.',
+      'Helped build a React and TypeScript sandbox and secured sign-in with Auth0.',
     ],
     tools: ['React', 'TypeScript', 'Cloud infrastructure', 'Auth0'],
   },
@@ -313,223 +288,97 @@ export const experiences: Experience[] = [
 
 export const projects: Project[] = [
   {
-    title: 'Alpha',
-    kicker: 'Tidal Hackathon · 1st place',
-    summary:
-      'A math-learning app with interactive explanations, visualizations, and support for notes and PDFs.',
-    proof: 'Input validation reduced tool-call failures from 25% to 6%. The app also included Math Studio, notes, and PDF uploads.',
-    tools: ['React', 'TypeScript', 'Multi-model AI', 'Visualization'],
-    capture: '/portfolio/other-captures/alpha.png',
-    link: 'https://devpost.com/software/alpha-ek9j1u',
+    title: 'MtbScope',
+    href: '/genes/',
+    image: '/portfolio/project-captures/mtbscope.png',
+    imageAlt: 'Map of the 4,018 genes on the circular H37Rv chromosome, with forward and reverse strands on separate rings.',
+    summary: 'Look up any of the 4,018 protein-coding genes in M. tuberculosis H37Rv, read the papers on it, and compare up to eight genes side by side.',
+    detail: 'Annotations, operons, TnSeq, and GenomegaMap plots come from the TB Genome Portal. Papers are searched live on Europe PMC and PubMed.',
+    tools: ['React', 'TypeScript', 'Europe PMC', 'PubMed'],
   },
   {
-    title: 'Point of Sale System',
-    kicker: 'Scrum master + lead developer',
-    summary:
-      'A full-stack point-of-sale platform covering ordering, inventory, analytics, authentication, APIs, and accessible customer flows.',
-    proof: 'Led the team delivery process while building across React, PostgreSQL, AWS, OAuth2, and WCAG 2.1 requirements.',
-    tools: ['React', 'PostgreSQL', 'AWS', 'OAuth2', 'Accessibility'],
-    capture: '/portfolio/other-captures/pos.png',
+    title: 'Paper reader',
+    href: '/research/',
+    image: '/portfolio/project-captures/paper-reader.png',
+    imageAlt: 'For a list of 63 papers, Europe PMC alone gave full text for 23. Adding NCBI raised that to 32.',
+    summary: 'Paste a PMID, DOI, or a whole reference list and read the full text with its tables, figures, and equations.',
+    detail: 'Full text comes from Europe PMC, then NCBI. PDFs are read in the browser. With a Texas A&M AI key, it also answers questions about a paper and numbers the passages it used.',
+    tools: ['React', 'TypeScript', 'PDF.js', 'LLM question answering'],
   },
   {
-    title: 'AI Investigation Challenge',
-    kicker: 'TAMU Datathon · 2nd of 50 teams',
-    summary:
-      'Used AI tools and web scraping to investigate clues at TAMU Datathon.',
-    proof: 'Placed second among 50 teams at TAMU Datathon 2024.',
-    tools: ['Prompt engineering', 'Web scraping', 'Evidence synthesis'],
-    capture: '/portfolio/other-captures/datathon.png',
+    title: 'Simulator',
+    href: '/simulator/',
+    image: '/portfolio/project-captures/simulator.png',
+    imageAlt: 'Simulated margin ranges and final results for 35 college basketball games on December 21 and 22, 2026. 27 finished inside the range.',
+    summary: 'Plays NBA, NFL, NHL, and major-conference college basketball games 10,000 times each from this season’s box scores, then shows win chances, score ranges, and player projections.',
+    detail: 'Forecasts are saved before the game and checked against the result. No betting line goes into the model.',
+    tools: ['TypeScript', 'Monte Carlo simulation', 'GitHub Actions'],
   },
-  {
-    title: 'Sign Sense',
-    kicker: 'Computer vision + real-time recognition',
-    summary:
-      'A gamified sign-language learning experience with real-time hand-sign feedback, lessons, progress, and a DIY practice flow.',
-    proof: 'The team labeled and split training data for a YOLOv5 model on SageMaker, then served recognition through FastAPI to a Svelte interface.',
-    tools: ['YOLOv5', 'SageMaker', 'Svelte', 'FastAPI'],
-    capture: '/portfolio/other-captures/sign-sense.png',
-    link: 'https://devpost.com/software/sign-sensor',
-  },
-  {
-    title: 'ProfFinder',
-    kicker: 'Faculty and course search',
-    summary:
-      'A HowdyHack class and section search tool, backed by a custom Texas A&M course database.',
-    proof: 'Built under a 24-hour HowdyHack deadline: a manually assembled course database powered class and section search, schedule cards, GPA distributions, and professor reviews.',
-    tools: ['SQL', 'JavaScript', 'Data pipelines', 'Product design'],
-    capture: '/portfolio/other-captures/proffinder.png',
-    link: 'https://devpost.com/software/prof-finder',
-  },
-];
-
-export const labProjects: LabProject[] = [
   {
     title: 'PickLedger',
     href: '/pickledger/',
     image: '/portfolio/project-captures/pickledger.png',
-    images: ['/portfolio/project-captures/pickledger.png', '/portfolio/project-captures/pickledger-2.png'],
-    summary: 'A public board of sports picks, source records, and graded results.',
-    question: 'Eight team models and three player-prop models write an immutable pregame ledger. Results are graded every 15 minutes and scored with Brier, log loss, and calibration error.',
-    details: [
-      { heading: 'Ledger', copy: 'Each pick is stored before the game, with the price available then. Scoring uses those recorded prices.' },
-    ],
+    imageAlt: 'Forecast chance against how often it happened, for 24,217 graded forecasts. The points sit close to the diagonal and fall below it above 80%.',
+    summary: 'Eleven game models and five player-prop models. Game forecasts are written to a ledger before the start and graded afterward.',
+    detail: 'Grading runs every 15 minutes. Forecasts are scored with Brier, log loss, and calibration error.',
     tools: ['Python', 'scikit-learn', 'TypeScript', 'GitHub Actions'],
-  },
-  {
-    title: 'MtbScope',
-    href: '/genes/',
-    image: '/portfolio/project-captures/mtbscope.png',
-    images: ['/portfolio/project-captures/mtbscope.png', '/portfolio/project-captures/mtbscope-browse.png', '/portfolio/project-captures/mtbscope-compare.png'],
-    summary: 'A catalog of 4,018 H37Rv genes, with side-by-side comparison and ranking on measured signals.',
-    question: 'Search by gene ID, symbol, or product. Pin up to eight genes. The catalog, annotations, operons, TnSeq, and GenomegaMap plots come from the TB Genome Portal (https://orca2.tamu.edu/U19/). Literature comes from Europe PMC.',
-    details: [
-      { heading: 'Catalog', copy: '4,018 protein-coding genes. Annotations from TBDB, RefSeq, PATRIC, TubercuList, and NCBI are the ones published on the TB Genome Portal.' },
-      { heading: 'Comparison', copy: 'Up to eight genes, side by side. Ranking is a weighted mean over the signals measured for that gene.' },
-      { heading: 'Source', copy: 'TB Genome Portal, https://orca2.tamu.edu/U19/.' },
-    ],
-    tools: ['React', 'TypeScript', 'Genomics', 'Europe PMC'],
-  },
-  {
-    title: 'Research',
-    href: '/research/',
-    image: '/portfolio/project-captures/sift.png',
-    images: ['/portfolio/project-captures/sift.png', '/portfolio/project-captures/sift-paper.png'],
-    summary: 'A paper reader for open-access full text and local PDFs.',
-    question: 'Paste a PMID, PMCID, DOI, or a list of up to 120. Tables, figures, and equations stay with the paper.',
-    details: [
-      { heading: 'Full text', copy: 'Open-access XML comes from Europe PMC, then NCBI, and is turned into sections, tables, figures, and equations.' },
-      { heading: 'PDFs', copy: 'A PDF is parsed in the browser, up to 80 pages, with PDF.js.' },
-    ],
-    tools: ['React', 'TypeScript', 'PDF.js', 'Europe PMC', 'NCBI'],
-  },
-  {
-    title: 'Quizlet',
-    href: '/quizlet/',
-    image: '/portfolio/project-captures/quizlet.png',
-    summary: 'Notes, flashcards, quiz, blanks, and matching.',
-    question: 'Practice runs through four modes. Progress moves each card from unseen to mastered, and records a best time for matching.',
-    details: [
-      { heading: 'Decks', copy: 'One deck is 140 cards across terms, rules, theorems, and examples. Another is 41 statistics cards. Markdown or JSON can replace a deck.' },
-    ],
-    tools: ['React', 'TypeScript', 'Firebase'],
-  },
-  {
-    title: 'Simplfy',
-    href: '/simplfy/',
-    image: '/portfolio/project-captures/simplfy.png',
-    images: ['/portfolio/project-captures/simplfy.png', '/portfolio/project-captures/simplfy-learn.png'],
-    summary: '288 statistics and tuberculosis lessons, each with an analogy, a worked example, and practice.',
-    question: 'Each lesson is an analogy, one worked example, practice, and an explanation in your own words. 168 plates are tuberculosis and 120 are statistics.',
-    details: [
-      { heading: 'A plate', copy: 'Three checks per plate: conceptual, calculation, and figure. Eleven figure types. Thirty-six linked papers.' },
-    ],
-    tools: ['React', 'TypeScript', 'Vite'],
-  },
-  {
-    title: 'Daymark',
-    href: '/daymark/',
-    image: '/portfolio/project-captures/daymark.png',
-    images: ['/portfolio/project-captures/daymark.png', '/portfolio/project-captures/daymark-week.png'],
-    summary: 'A habit log with daily, weekly, and monthly targets.',
-    question: 'A habit is a check, a count, a duration, a quantity, or a distance. Streaks follow the target period. Strength uses an exponential smooth with a 13-step half-life.',
-    tools: ['React', 'TypeScript'],
-  },
-  {
-    title: 'Slate',
-    href: '/slate/',
-    image: '/portfolio/project-captures/slate.png',
-    summary: 'A task board with lists and a per-task focus timer.',
-    question: 'Sections can be collapsed and reordered. Checked tasks sink. Focus is 25 minutes, a short break is 5, and a long break is 15 after four focus blocks.',
-    tools: ['React', 'TypeScript', 'Firebase'],
-  },
-  {
-    title: 'Fare',
-    href: '/fare/',
-    image: '/portfolio/project-captures/fare.png',
-    images: ['/portfolio/project-captures/fare.png', '/portfolio/project-captures/fare-log.png'],
-    summary: 'A calorie and macro log. Each entry keeps the nutrition from the day it was logged.',
-    question: 'Search covers foods you have logged, 5,403 USDA survey foods, and transcribed restaurant menus. Barcodes use Open Food Facts. Each log line keeps the nutrition from the day it was recorded.',
-    tools: ['Nutrition', 'Barcode search', 'Private data'],
-  },
-  {
-    title: 'Recipes',
-    href: '/recipes/',
-    image: '/portfolio/project-captures/recipes.png',
-    images: ['/portfolio/project-captures/recipes.png', '/portfolio/project-captures/recipes-2.png'],
-    summary: 'One hundred one-serving ovo-lacto meals, with macros calculated from ingredient snapshots.',
-    question: 'Each meal is 800 to 1,300 kcal. Search, cuisine, protein, time, and calorie band run in the browser. Grocery notes link to a store search for each ingredient.',
-    details: [
-      { heading: 'Nutrition', copy: 'Totals come from per-100-gram ingredient rows. The meals include eggs and dairy.' },
-      { heading: 'Grocery', copy: 'Sixty-two product guides, with package and storage notes.' },
-    ],
-    tools: ['React', 'TypeScript', 'USDA snapshots'],
-  },
-  {
-    title: 'Gym',
-    href: '/gym/',
-    image: '/portfolio/project-captures/gym.png',
-    images: ['/portfolio/project-captures/gym.png', '/portfolio/project-captures/gym-2.png'],
-    summary: 'A lifting log that keeps past workouts when the weekly plan changes.',
-    question: 'A logged day stores its own exercise list. A personal record is the highest set volume, weight times reps. The movement list has 876 exercises. Supersets belong to the session.',
-    tools: ['Training', 'Programs', 'Progress history'],
-  },
-  {
-    title: 'Notes',
-    href: '/notes/',
-    image: '/portfolio/project-captures/notes.png',
-    summary: 'Notes with folders, labels, search, and rich text.',
-    question: 'Rich text covers headings, lists, tasks, tables, and links. Deleted notes go to trash and can be restored.',
-    tools: ['React', 'TipTap', 'Firestore'],
   },
   {
     title: 'ShotLab',
     href: '/shotlab/',
     image: '/portfolio/project-captures/shotlab.png',
-    images: ['/portfolio/project-captures/shotlab.png', '/portfolio/project-captures/shotlab-2.png'],
-    summary: 'On-device basketball form from a phone clip, using MediaPipe pose on 33 body landmarks.',
-    question: 'Phases run from load through release, jump peak, and landing. Release is estimated from wrist rise and arm extension, and that frame can be set by hand. Drift and landing shift are in shoulder widths.',
-    details: [
-      { heading: 'Comparison', copy: 'Makes and misses are labels on the clip. A coaching note appears once there are at least three of each. Pose frames stay on the device.' },
-    ],
-    tools: ['MediaPipe', 'TypeScript'],
-  },
-  {
-    title: 'Timer',
-    href: '/timer/',
-    image: '/portfolio/project-captures/timer.png',
-    images: ['/portfolio/project-captures/timer.png', '/portfolio/project-captures/timer-ocean.png'],
-    summary: 'A focus timer with eight scenes drawn in the browser.',
-    question: 'Presets are 5, 10, 15, 25, 50, and 90 minutes. The clock stores the wall-clock end time. Pomodoro is 25, then 5, and 15 after four focus blocks.',
-    details: [
-      { heading: 'Scenes', copy: 'Forest, birds, rain, ocean, night, meadow, embers, and snow are drawn on a canvas in the page.' },
-      { heading: 'Sound', copy: 'A completion chime is three sine tones. Ambient mode is filtered noise plus a few scene cues.' },
-    ],
-    tools: ['TypeScript', 'Canvas', 'Web Audio'],
-  },
-  {
-    title: 'Degree Canvas',
-    href: '/degree/',
-    image: '/portfolio/project-captures/degree.png',
-    images: ['/portfolio/project-captures/degree.png', '/portfolio/project-captures/degree-2.png'],
-    summary: 'A planner for the Texas A&M M.S. thesis degree in computer science.',
-    question: 'Dragging a course onto a term updates nine checks: 30 countable credits, 18 graded CSCE hours, seminar, research, breadth, and the caps on non-CSCE and 400-level courses. At most 6 credits of CSCE 691 count toward the 30.',
-    details: [
-      { heading: 'Catalog', copy: 'Thirty-two course codes, taken from the published pages as of July 28, 2026.' },
-    ],
-    tools: ['React', 'TypeScript', 'localStorage'],
+    imageAlt: 'Diagram of a jump shot at load and at release, marking the knee, hip, and elbow angles, torso lean, and drift that ShotLab measures.',
+    summary: 'Film a jump shot and get the angles, timing, and drift. The analysis runs on the phone.',
+    detail: 'MediaPipe finds 33 body landmarks in each frame. ShotLab picks out the load, release, and landing, then compares makes with misses.',
+    tools: ['TypeScript', 'MediaPipe'],
   },
   {
     title: 'Radar',
     href: '/radar/',
     image: '/portfolio/project-captures/radar.png',
-    images: ['/portfolio/project-captures/radar.png', '/portfolio/project-captures/radar-studies.png'],
-    summary: 'Three static lists, rebuilt twice a day: papers, Texas A&M events, and paid studies.',
-    question: 'Papers come from Europe PMC, PubMed, bioRxiv, medRxiv, OpenAlex, and arXiv. Events come from the university calendar and Get Involved. Studies come from Aggie Research Volunteers and ClinicalTrials.gov. Collection runs on a schedule and the pages are static.',
-    details: [
-      { heading: 'Duplicates', copy: 'Listings merge on identity keys, then on title. Each score lists the reasons behind it.' },
-      { heading: 'Pay', copy: 'Studies rank by guaranteed dollars per hour, using completion and attendance pay.' },
-    ],
-    tools: ['Astro', 'TypeScript', 'Europe PMC', 'OpenAlex'],
+    imageAlt: 'Guaranteed hourly pay for 54 open research studies at Texas A&M on December 22, 2026. The median is $20.',
+    summary: 'What’s on at Texas A&M, and which paid research studies are worth the time.',
+    detail: 'A scheduled job collects events and studies twice a day and merges duplicates. Studies rank by guaranteed pay per hour.',
+    tools: ['Astro', 'TypeScript', 'GitHub Actions'],
+  },
+];
+
+export const teamProjects: TeamProject[] = [
+  {
+    title: 'Alpha',
+    kicker: 'Tidal Hackathon 2025, 1st place',
+    summary:
+      'A math-learning app that calls Gemini, Claude, and other models alongside Desmos, Manim, and Wolfram Alpha. Normalizing and validating their outputs cut tool-call failures from 25% to 6%.',
+    tools: ['React', 'TypeScript', 'LLM tool calling'],
+    link: 'https://devpost.com/software/alpha-ek9j1u',
+  },
+  {
+    title: 'Statistics capstone',
+    kicker: 'STAT 482, spring 2026',
+    summary:
+      'Modeled more than 702,000 MLB pitches with a generalized linear mixed model, using random effects and pitch-sequencing features. Team of four.',
+    tools: ['Generalized linear mixed models'],
+  },
+  {
+    title: 'Sign Sense',
+    kicker: 'Hackathon',
+    summary:
+      'Sign-language practice with a camera. The team trained a YOLOv5 model on SageMaker and served it through FastAPI to a Svelte app.',
+    tools: ['YOLOv5', 'SageMaker', 'Svelte', 'FastAPI'],
+    link: 'https://devpost.com/software/sign-sensor',
+  },
+  {
+    title: 'ProfFinder',
+    kicker: 'HowdyHack',
+    summary: 'Class and professor search over a Texas A&M course database put together in 24 hours.',
+    tools: ['SQL', 'JavaScript'],
+    link: 'https://devpost.com/software/prof-finder',
+  },
+  {
+    title: 'Point of sale system',
+    kicker: 'Scrum lead',
+    summary: 'Ordering, inventory, and analytics with accessible customer screens and OAuth2 sign-in.',
+    tools: ['React', 'PostgreSQL', 'AWS', 'OAuth2'],
   },
 ];
 
