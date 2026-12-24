@@ -3,7 +3,6 @@ import {
   externalAttrs,
   groups,
   h,
-  hash,
   links,
   manuscript,
   news,
@@ -75,7 +74,7 @@ const operonSlot = GENOME / experiences.length;
     tag: `HD_op${index + 1}`,
     kind: 'operon',
     title: item.role,
-    product: `${item.organization} · ${item.period}`,
+    product: `${item.organization}, ${item.period}`,
     note: item.summary,
     terms: item.tools,
     color: '#e8e6e3',
@@ -138,17 +137,6 @@ for (let position = 0; position < GENOME; position += 100_000) {
   }
 }
 
-// illustrative texture track: a smooth wiggle seeded by each locus name (not data)
-const wiggle: string[] = [];
-const seed = hash(profile.name);
-for (let step = 0; step <= 720; step += 1) {
-  const position = (step / 720) * GENOME;
-  const value = Math.sin(step / 9 + (seed % 7)) * 0.5 + Math.sin(step / 3.7) * 0.3 + Math.sin(step / 1.3 + 1) * 0.2;
-  const [x, y] = point(160 + value * 12, position);
-  wiggle.push(`${step ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`);
-}
-spin.append(svg('path', { d: `${wiggle.join('')}Z`, class: 'wiggle' }));
-
 const arcNodes = new Map<string, SVGPathElement>();
 loci.forEach((locus) => {
   const outer = radii[locus.lane];
@@ -180,7 +168,7 @@ centerName.textContent = profile.name;
 const centerSub = svg('text', { y: 12, class: 'center-sub', 'text-anchor': 'middle' });
 centerSub.textContent = 'M. tuberculosis H37Rv';
 const centerBp = svg('text', { y: 30, class: 'center-sub dim', 'text-anchor': 'middle' });
-centerBp.textContent = `${GENOME.toLocaleString()} bp · ${works.length} genes · ${experiences.length} operons`;
+centerBp.textContent = `${works.length} projects, ${experiences.length} jobs`;
 center.append(centerName, centerSub, centerBp);
 map.append(center);
 
@@ -212,15 +200,15 @@ function select(tag: string, scroll = false) {
   card.replaceChildren(...compact(
     h('p', { class: 'locus-head' },
       h('span', { class: 'swatch', style: `background:${locus.color}` }),
-      `${locus.tag} · ${locus.kind === 'gene' ? locus.group : 'Work history'} · ${formatBp(locus.start)}..${formatBp(locus.end)} (${locus.strand})`),
+      `${locus.tag}, ${locus.kind === 'gene' ? locus.group : 'work history'}`),
     h('h3', {}, locus.title),
     h('dl', {},
-      h('dt', {}, 'product'), h('dd', {}, locus.product),
-      h('dt', {}, 'note'), h('dd', {}, locus.note),
-      h('dt', {}, locus.kind === 'gene' ? 'tools' : 'GO-style terms'), h('dd', { class: 'terms' }, locus.terms.map((term) => h('span', {}, term))),
+      h('dt', {}, locus.kind === 'gene' ? 'What it does' : 'Where'), h('dd', {}, locus.product),
+      h('dt', {}, 'Details'), h('dd', {}, locus.note),
+      h('dt', {}, 'Tools'), h('dd', { class: 'terms' }, locus.terms.map((term) => h('span', {}, term))),
     ),
     locus.image ? h('img', { src: locus.image, alt: locus.imageAlt ?? '', loading: 'lazy' }) : null,
-    locus.href ? h('a', { class: 'open', href: locus.href, ...externalAttrs(locus.href) }, `Open ${locus.title} →`) : null,
+    locus.href ? h('a', { class: 'open', href: locus.href, ...externalAttrs(locus.href) }, `Open ${locus.title}`) : null,
   ));
   if (scroll) card.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
 }
@@ -267,11 +255,10 @@ function blast() {
     const from = Math.max(0, first - 18);
     const window = text.slice(from, first + query.length + 18);
     const local = first - from;
-    const bits = (count * query.length * 1.9 + 20).toFixed(1);
     const button = h('button', { type: 'button' },
       h('span', { class: 'hit-tag' }, locus.tag),
       h('span', { class: 'hit-title' }, locus.title),
-      h('span', { class: 'hit-score' }, `${bits} bits · ${count} hit${count > 1 ? 's' : ''}`),
+      h('span', { class: 'hit-score' }, `${count} hit${count > 1 ? 's' : ''}`),
       h('code', {},
         `Query  1  ${query}  ${query.length}\n`,
         `          ${'|'.repeat(query.length)}\n`,
@@ -300,7 +287,7 @@ function translate() {
   const skipped = letters.split('').filter((letter) => !AMINO.includes(letter));
   peptideOut.replaceChildren(
     h('p', { class: 'seq' }, ...dna.split('').map((base) => h('span', { class: `b-${base}` }, base))),
-    h('p', {}, h('b', {}, `M${valid.join('')}*`), ` · ${valid.length} residues · ${gc.toFixed(0)}% GC`),
+    h('p', {}, h('b', {}, `M${valid.join('')}*`), `, ${valid.length} residues, ${gc.toFixed(0)}% GC`),
     skipped.length
       ? h('p', { class: 'dim' }, `No amino acid uses the letter${skipped.length > 1 ? 's' : ''} ${[...new Set(skipped)].join(', ')}, so ${skipped.length > 1 ? 'they were' : 'it was'} left out.`)
       : h('p', { class: 'dim' }, 'Every letter is a real amino acid, so this name is a valid peptide.'),
@@ -327,12 +314,12 @@ function omega() {
   const pn = Number(nd.input.value) / Number(ns.input.value);
   const psv = Number(sd.input.value) / Number(ss.input.value);
   const value = pn / psv;
-  const verdict = value > 1.05 ? 'positive selection: changes to the protein are being favoured'
+  const verdict = value > 1.05 ? 'positive selection: changes to the protein are being favored'
     : value < 0.95 ? 'purifying selection: the protein is being conserved'
       : 'close to neutral';
   const width = Math.min(100, (value / 3) * 100);
   omegaOut.replaceChildren(
-    h('p', {}, h('b', {}, `ω ≈ ${value.toFixed(2)}`), ` — ${verdict}`),
+    h('p', {}, h('b', {}, `ω ≈ ${value.toFixed(2)}`), `: ${verdict}`),
     h('div', { class: 'bar' }, h('i', { style: `width:${width}%` }), h('span', { class: 'one' })),
     h('p', { class: 'dim' }, 'pN/pS on raw counts, without the multiple-hit correction or the Bayesian model my real analysis uses. GenomegaMap estimates ω per codon with a posterior instead of one ratio.'),
   );
@@ -371,17 +358,17 @@ export function mount(app: HTMLElement, options: MountOptions = {}) {
       h('div', { class: 'map-col' },
         h('div', { class: 'map-wrap' }, map, tip),
         filterRow,
-        h('p', { class: 'legend dim' }, 'Outer two lanes: projects as genes on the + and − strands. Inner lane: work history as operons. The wavy track is decoration, not data. Click or tab to any arc.'),
+        h('p', { class: 'legend dim' }, 'The two outer rings are projects, drawn as genes on the + and − strands. The inner ring is work history. Click an arc to read about it.'),
       ),
       h('main', { class: 'panel' },
         h('header', { class: 'intro' },
-          h('p', { class: 'eyebrow' }, `${profile.role} · ${profile.lab}`),
+          h('p', { class: 'eyebrow' }, `${profile.role}, ${profile.lab}`),
           h('h1', {}, profile.name),
           h('p', { class: 'lede' }, profile.thesis),
           h('p', {}, profile.summary),
           h('nav', { class: 'links' }, links.map((link) => h('a', { href: link.href, ...externalAttrs(link.href) }, link.label))),
         ),
-        h('section', { 'aria-labelledby': 'annot' }, h('h2', { id: 'annot' }, 'Annotation'), card),
+        h('section', { 'aria-labelledby': 'annot' }, h('h2', { id: 'annot' }, 'Selected'), card),
         h('section', { 'aria-labelledby': 'all-genes' },
           h('h2', { id: 'all-genes' }, `All ${works.length} projects`),
           h('p', { class: 'dim' }, 'Every gene on the map, by area. Pick one to rotate the map to it.'),
@@ -395,7 +382,7 @@ export function mount(app: HTMLElement, options: MountOptions = {}) {
           h('p', {}, profile.researchLead),
           researchStudies.map((study) => h('div', { class: 'study' }, h('h3', {}, study.heading), h('p', {}, study.copy))),
           h('p', { class: 'ms' }, h('span', { class: 'pill' }, manuscript.status), ` ${manuscript.authors} ${manuscript.title} `, h('a', { href: manuscript.link.href, ...externalAttrs(manuscript.link.href) }, manuscript.link.label)),
-          h('ul', { class: 'code' }, researchCode.map((item) => h('li', {}, h('a', { href: item.href, ...externalAttrs(item.href) }, item.name), ` — ${item.copy}`))),
+          h('ul', { class: 'code' }, researchCode.map((item) => h('li', {}, h('a', { href: item.href, ...externalAttrs(item.href) }, item.name), `: ${item.copy}`))),
         ),
         h('section', { 'aria-labelledby': 'omega' },
           h('h2', { id: 'omega' }, 'What is dN/dS?'),
@@ -406,10 +393,10 @@ export function mount(app: HTMLElement, options: MountOptions = {}) {
           h('p', {}, 'Type a name. Letters that are amino acids get a GC-rich codon, the way an M. tuberculosis gene would spell them.'),
           nameInput, peptideOut),
         h('section', { 'aria-labelledby': 'log' },
-          h('h2', { id: 'log' }, 'Changelog'),
+          h('h2', { id: 'log' }, 'Updates'),
           h('ul', { class: 'log' }, news.map((item) => h('li', {}, h('span', { class: 'dim' }, item.date), ` ${item.title}`))),
         ),
-        h('footer', {}, plainLink(options), ' · ', h('a', { href: '/apps/' }, 'All apps'), ' · ', h('a', { href: '/' }, 'harsh.bet')),
+        h('footer', {}, plainLink(options), ' ', h('a', { href: '/apps/' }, 'All apps'), ' ', h('a', { href: '/' }, 'harsh.bet')),
       ),
     ),
   );

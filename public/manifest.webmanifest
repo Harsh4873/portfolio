@@ -1,0 +1,31 @@
+{
+  "name": "Harsh Dave",
+  "short_name": "Harsh Dave",
+  "description": "Harsh Dave, M.S. student in Computer Science at Texas A&M. Tuberculosis genomics in the Ioerger Lab, statistics, and software.",
+  "id": "/portfolio/",
+  "start_url": "/portfolio/",
+  "scope": "/portfolio/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#450c18",
+  "icons": [
+    {
+      "src": "/portfolio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/portfolio/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/portfolio/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

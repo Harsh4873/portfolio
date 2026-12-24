@@ -3,7 +3,6 @@ import {
   externalAttrs,
   groups,
   h,
-  hash,
   links,
   manuscript,
   news,
@@ -15,24 +14,9 @@ import {
   type Group,
 } from '../shared';
 
-// Odds on this page are decoration derived from each title. Nothing here takes a wager.
-function oddsFor(title: string) {
-  const value = hash(title) % 900;
-  return value < 300 ? `-${110 + value}` : `+${value - 150 > 100 ? value - 150 : 105 + value % 60}`;
-}
-
-const leagueCode: Record<Group, string> = {
-  Research: 'RSRCH',
-  Models: 'MODEL',
-  Campus: 'CAMPUS',
-  'Team builds': 'TEAM',
-};
-
-// ---------- ticker ----------
-const tickerItems = news.map((item, index) => h('span', { class: 'tick' },
-  h('b', { class: index === 0 ? 'live' : 'final' }, index === 0 ? 'NEW' : 'FINAL'), ` ${item.title} `, h('span', { class: 'dim' }, `· ${item.date}`)));
+// ---------- the latest ----------
 const ticker = h('div', { class: 'ticker', 'aria-label': 'Latest updates' },
-  h('div', { class: 'ticker-track' }, ...tickerItems, ...tickerItems.map((node) => node.cloneNode(true))));
+  ...news.map((item) => h('span', { class: 'tick' }, h('span', { class: 'dim' }, item.date), ` ${item.title}`)));
 
 // ---------- slip ----------
 const slip = new Set<string>();
@@ -49,13 +33,13 @@ function syncSlip() {
     const remove = h('button', { type: 'button', class: 'x', 'aria-label': `Remove ${work.title}` }, '×');
     remove.addEventListener('click', () => toggle(id));
     return h('li', {},
-      h('div', {}, h('b', {}, work.title), h('span', { class: 'dim' }, ` ${leagueCode[work.group]} · ${oddsFor(work.title)}`)),
+      h('div', {}, h('b', {}, work.title), h('span', { class: 'dim' }, ` ${work.group}`)),
       work.href ? h('a', { href: work.href, ...externalAttrs(work.href) }, 'Open') : h('span', { class: 'dim' }, 'no link'),
       remove);
   }));
   slipNote.textContent = slip.size
-    ? `${slip.size}-leg parlay. Payout: ${slip.size} project${slip.size > 1 ? 's' : ''} worth opening. Copy the link to send this exact slip to someone.`
-    : 'Tap + on any line to build a slip of projects to look at later.';
+    ? 'Copy the link to come back to these, or to send them to someone.'
+    : 'Tap + on a project to keep it here for later.';
   document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((button) => {
     const on = slip.has(button.dataset.add!);
     button.setAttribute('aria-pressed', String(on));
@@ -98,12 +82,12 @@ function openDetail(id: string) {
   const close = h('button', { type: 'button', class: 'btn ghost close' }, 'Close');
   close.addEventListener('click', () => detail.close());
   detail.replaceChildren(
-    h('p', { class: 'eyebrow' }, leagueCode[work.group]),
+    h('p', { class: 'eyebrow' }, work.group),
     h('h3', {}, work.title),
     work.image ? h('img', { src: work.image, alt: work.imageAlt ?? '', loading: 'lazy' }) : '',
     h('p', {}, work.summary),
     h('p', { class: 'dim' }, work.detail),
-    h('p', { class: 'mono' }, work.tools.join(' · ')),
+    h('p', { class: 'mono' }, work.tools.join(', ')),
     h('div', { class: 'row' }, ...(work.href ? [h('a', { class: 'btn', href: work.href, ...externalAttrs(work.href) }, 'Open project')] : []), close),
   );
   if (typeof detail.showModal === 'function') detail.showModal();
@@ -117,8 +101,8 @@ function renderBoard() {
     && `${work.title} ${work.summary} ${work.tools.join(' ')}`.toLowerCase().includes(query));
   board.replaceChildren(
     h('div', { class: 'board-head', role: 'row' },
-      h('span', { role: 'columnheader' }, 'Line'), h('span', { role: 'columnheader' }, 'League'),
-      h('span', { role: 'columnheader' }, 'Odds'), h('span', { role: 'columnheader' }, 'Slip')),
+      h('span', { role: 'columnheader' }, 'Project'), h('span', { role: 'columnheader' }, 'Area'),
+      h('span', { role: 'columnheader' }, 'Slip')),
     ...shown.map((work, index) => {
       const add = h('button', { type: 'button', class: 'add', 'data-add': work.id, 'aria-label': `Add ${work.title} to slip`, 'aria-pressed': String(slip.has(work.id)) }, slip.has(work.id) ? '✓' : '+');
       add.addEventListener('click', () => toggle(work.id));
@@ -126,17 +110,16 @@ function renderBoard() {
       name.addEventListener('click', () => openDetail(work.id));
       return h('div', { class: 'board-row', role: 'row', style: `--i:${index}` },
         h('span', { role: 'cell' }, name),
-        h('span', { role: 'cell', class: 'league' }, leagueCode[work.group]),
-        h('span', { role: 'cell', class: 'odds' }, oddsFor(work.title)),
+        h('span', { role: 'cell', class: 'league' }, work.group),
         h('span', { role: 'cell' }, add));
     }),
-    shown.length ? '' : h('p', { class: 'dim empty' }, 'No lines match.'),
+    shown.length ? '' : h('p', { class: 'dim empty' }, 'No projects match.'),
   );
 }
 
-const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Leagues' },
+const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Area' },
   (['All', ...groups] as const).map((name) => {
-    const tab = h('button', { type: 'button', role: 'tab', 'aria-selected': String(name === 'All') }, name === 'All' ? 'All' : leagueCode[name]);
+    const tab = h('button', { type: 'button', role: 'tab', 'aria-selected': String(name === 'All') }, name);
     tab.addEventListener('click', () => {
       league = name;
       tabs.querySelectorAll('[role=tab]').forEach((node) => node.setAttribute('aria-selected', String(node === tab)));
@@ -144,7 +127,7 @@ const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Leagues' 
     });
     return tab;
   }));
-const search = h('input', { type: 'search', placeholder: 'Search lines', 'aria-label': 'Search projects' });
+const search = h('input', { type: 'search', placeholder: 'Search projects', 'aria-label': 'Search projects' });
 search.addEventListener('input', () => {
   query = search.value.trim().toLowerCase();
   renderBoard();
@@ -157,7 +140,6 @@ const leaders = [
   { value: '10,000', label: 'simulations of each game', note: 'Simulator' },
   { value: '1st', label: 'Tidal Hackathon', note: 'Alpha' },
   { value: '2nd / 50', label: 'TAMU Datathon', note: 'Prompt engineering' },
-  { value: `${works.length}`, label: 'projects', note: 'on this board' },
 ];
 
 // ---------- box score ----------
@@ -166,7 +148,7 @@ const boxScore = h('table', { class: 'box' },
   h('thead', {}, h('tr', {}, h('th', {}, 'Season'), h('th', {}, 'Team'), h('th', {}, 'Position'), h('th', {}, 'Key line'))),
   h('tbody', {}, experiences.map((item) => {
     const row = h('tr', { tabindex: 0 },
-      h('td', { class: 'mono' }, item.period), h('td', {}, item.organization), h('td', {}, item.role), h('td', { class: 'dim' }, item.highlights[0]));
+      h('td', { class: 'when' }, item.period), h('td', {}, item.organization), h('td', {}, item.role), h('td', { class: 'dim' }, item.highlights[0]));
     return row;
   })),
 );
@@ -215,9 +197,9 @@ const courts = h('section', { class: 'courts', 'aria-labelledby': 'courts' },
   h('div', { class: 'court-grid' },
     h('figure', { class: 'court-card' }, hoopCourt,
       h('figcaption', {}, h('b', {}, 'Basketball'),
-        shotLab?.href ? h('span', {}, ' · Related build: ', h('a', { href: shotLab.href, ...externalAttrs(shotLab.href) }, 'ShotLab'), `, ${shotLab.summary.charAt(0).toLowerCase()}${shotLab.summary.slice(1)}`) : null)),
+        shotLab?.href ? h('span', {}, '. I built ', h('a', { href: shotLab.href, ...externalAttrs(shotLab.href) }, 'ShotLab'), ' to measure my own shot.') : null)),
     h('figure', { class: 'court-card' }, shuttleCourt,
-      h('figcaption', {}, h('b', {}, 'Badminton'), h('span', {}, ' · The other one I play a lot.'))),
+      h('figcaption', {}, h('b', {}, 'Badminton'), h('span', {}, '. The other one I play a lot.'))),
   ),
 );
 
@@ -238,24 +220,23 @@ export function mount(app: HTMLElement, options: MountOptions = {}) {
     ticker,
     h('section', { class: 'hero' },
       h('div', {},
-        h('p', { class: 'eyebrow' }, 'Featured matchup'),
+        h('p', { class: 'eyebrow' }, 'This season’s matchup'),
         h('h1', {}, profile.name, h('span', { class: 'vs' }, 'vs.'), 'M. tuberculosis'),
         h('p', { class: 'lede' }, profile.thesis),
-        h('p', { class: 'dim' }, `${profile.role} · ${profile.lab}`),
+        h('p', { class: 'dim' }, `${profile.role}, ${profile.lab}`),
       ),
       h('div', { class: 'scorebug', 'aria-label': 'Research summary' },
-        h('p', { class: 'eyebrow' }, h('span', { class: 'live-dot' }), 'In progress'),
+        h('p', { class: 'eyebrow' }, 'In progress'),
         ...researchStudies.map((study) => h('div', { class: 'bug-row' }, h('b', {}, study.heading), h('span', {}, study.copy.split('. ')[0].replace(/\.?$/, '.')))),
-        h('p', { class: 'mono small' }, `${manuscript.status}: ${manuscript.title}`),
+        h('p', { class: 'small' }, `${manuscript.status}: ${manuscript.title}`),
       ),
     ),
     h('section', { class: 'leaders', 'aria-label': 'Stat leaders' },
       leaders.map((item) => h('div', { class: 'leader' }, h('b', {}, item.value), h('span', {}, item.label), h('small', {}, item.note)))),
     h('div', { class: 'main-grid' },
       h('section', { 'aria-labelledby': 'lines' },
-        h('div', { class: 'board-top' }, h('h2', { id: 'lines' }, 'Today’s lines'), search),
+        h('div', { class: 'board-top' }, h('h2', { id: 'lines' }, 'Projects'), search),
         tabs, board,
-        h('p', { class: 'fine' }, 'Odds are decoration made from each project’s name. Nothing on this page takes a bet.'),
       ),
       h('aside', { class: 'slip', 'aria-labelledby': 'slip' },
         h('h2', { id: 'slip' }, 'Slip ', slipCount),
@@ -269,11 +250,11 @@ export function mount(app: HTMLElement, options: MountOptions = {}) {
       h('h2', {}, 'Scouting report'),
       h('div', { class: 'scout-grid' },
         h('div', {}, h('h3', {}, 'Education'), ...profile.education.map((item) => h('p', {}, item.program, h('br', {}), h('span', { class: 'dim' }, item.detail)))),
-        h('div', {}, h('h3', {}, 'Plays'), h('p', {}, h('b', {}, regulars.join(' · ')), others.length ? ` · ${others.join(' · ')}` : '')),
+        h('div', {}, h('h3', {}, 'Plays'), h('p', {}, h('b', {}, regulars.join(', ')), others.length ? `, ${others.join(', ')}` : '')),
         h('div', {}, h('h3', {}, 'Contact'), h('p', {}, profile.contact), h('p', { class: 'row' }, links.map((link) => h('a', { href: link.href, ...externalAttrs(link.href) }, link.label)))),
       ),
     ),
-    h('footer', {}, plain, ' · ', h('a', { href: '/apps/' }, 'All apps'), ' · ', h('a', { href: '/' }, 'harsh.bet')),
+    h('footer', {}, plain, ' ', h('a', { href: '/apps/' }, 'All apps'), ' ', h('a', { href: '/' }, 'harsh.bet')),
     detail,
   );
 

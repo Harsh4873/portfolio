@@ -68,16 +68,12 @@ const transitionCss = `
 `;
 
 const switchCss = `
-:host{all:initial;position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.3 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#141414}
+:host{all:initial;position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 14px/1.35 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#141414}
 *{box-sizing:border-box}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.fab{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:10px 16px 10px 12px;background:none;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.fab::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fffdf8}
-.fab::before{content:"";position:absolute;inset:-3px;z-index:-2;border-radius:inherit;background:conic-gradient(from var(--spin,0deg),#730f24,#f0c75e,#2fe37a,#5ad1c4,#730f24);animation:spin 6s linear infinite}
-@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes spin{to{--spin:360deg}}
-.fab:hover{transform:translateY(-1px)}
+.fab{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid #b9b2a7;border-radius:6px;padding:8px 14px 8px 12px;background:#fff}
+.fab:hover{border-color:#730f24}
 .fab:focus-visible{outline:3px solid #2f6fdc;outline-offset:4px}
 .dots{display:flex;gap:4px}
 .dots i{width:9px;height:9px;border-radius:50%;background:#d8d2c8;transition:transform .2s,background .2s}
@@ -85,25 +81,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dots i.on[data-m=boring]{background:#730f24}.dots i.on[data-m=research]{background:#e0a92a}.dots i.on[data-m=sports]{background:#1fbf62}
 .label b{font-weight:700}
 .label span{color:#6d665e}
-.menu{width:min(300px,calc(100vw - 32px));padding:10px;border-radius:16px;background:#fffdf8;box-shadow:0 18px 50px rgba(0,0,0,.32);transform-origin:bottom right;animation:pop .18s ease-out}
+.menu{width:min(300px,calc(100vw - 32px));padding:10px;border:1px solid #b9b2a7;border-radius:8px;background:#fff}
 .menu[hidden]{display:none}
-@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.96)}}
-.menu h2{margin:2px 6px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6d665e}
-.opt{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid transparent;border-radius:12px;padding:8px;background:none}
+.menu h2{margin:2px 6px 8px;font-size:14px;font-weight:600;color:#6d665e}
+.opt{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid transparent;border-radius:6px;padding:8px;background:none}
 .opt:hover,.opt:focus-visible{background:#f2ede4;outline:none}
 .opt[aria-pressed=true]{border-color:#d8d2c8;background:#f7f3ec}
-.thumb{width:44px;height:32px;border-radius:7px;border:1px solid rgba(0,0,0,.12)}
+.thumb{width:44px;height:32px;border-radius:4px;border:1px solid rgba(0,0,0,.12)}
 .opt b{display:block;font-size:14px}
-.opt small{display:block;color:#6d665e;font-size:12px}
-.opt[aria-pressed=true] b::after{content:" · on";font-weight:500;color:#6d665e}
-.foot{margin:8px 6px 2px;font-size:12px;color:#6d665e}
+.opt small{display:block;color:#6d665e;font-size:13px}
+.opt[aria-pressed=true] b::after{content:", on";font-weight:500;color:#6d665e}
+.foot{margin:8px 6px 2px;font-size:13px;color:#6d665e}
 kbd{font:600 11px ui-monospace,Menlo,monospace;border:1px solid #d8d2c8;border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff}
-.nudge{position:relative;max-width:240px;padding:10px 34px 10px 12px;border-radius:12px;background:#141414;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .25s ease-out}
+.nudge{position:relative;max-width:240px;padding:10px 34px 10px 12px;border-radius:6px;background:#141414;color:#fff}
 .nudge[hidden]{display:none}
 .nudge::after{content:"";position:absolute;right:28px;bottom:-6px;width:12px;height:12px;background:#141414;transform:rotate(45deg)}
 .nudge button{position:absolute;top:6px;right:6px;border:0;background:none;color:#bbb;font-size:16px;line-height:1;padding:4px}
 @media (max-width:520px){.label span{display:none}}
-@media (prefers-reduced-motion:reduce){.fab::before,.menu,.nudge{animation:none}}
 @media print{:host{display:none}}
 `;
 
@@ -331,7 +325,7 @@ export function initModes(): ModeController {
     const name = document.createElement('b');
     name.textContent = `${info.label} mode`;
     const hint = document.createElement('span');
-    hint.textContent = current === 'boring' ? ' · bored? switch' : ' · switch';
+    hint.textContent = current === 'boring' ? ' (bored? switch)' : ' (switch)';
     label.append(name, hint);
     fab.setAttribute('aria-label', `${info.label} mode. Change page mode`);
     dotNodes.forEach((dot) => dot.classList.toggle('on', dot.dataset.m === current));
