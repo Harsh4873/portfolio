@@ -170,7 +170,7 @@ export const researchCode: ResearchCode[] = [
   {
     name: 'MtbScope',
     href: 'https://harsh.bet/genes/',
-    copy: 'Search by Rv number, symbol, or product, and compare up to eight genes. The catalog, annotations, operons, TnSeq, and GenomegaMap plots are assembled from the TB Genome Portal.',
+    copy: 'Search by Rv number, symbol, or product, and compare up to eight genes. The catalog, annotations, operons, membrane topology, and selection plots are assembled from the TB Genome Portal.',
     source: { label: 'TB Genome Portal', href: 'https://orca2.tamu.edu/U19/' },
   },
   {
@@ -293,7 +293,7 @@ export const projects: Project[] = [
     image: '/portfolio/project-captures/mtbscope.png',
     imageAlt: 'Map of the 4,018 genes on the circular H37Rv chromosome, with forward and reverse strands on separate rings.',
     summary: 'Look up any of the 4,018 protein-coding genes in M. tuberculosis H37Rv, read the papers on it, and compare up to eight genes side by side.',
-    detail: 'Annotations, operons, TnSeq, and GenomegaMap plots come from the TB Genome Portal. Papers are searched live on Europe PMC and PubMed.',
+    detail: 'Annotations, operons, membrane topology, and selection plots come from the TB Genome Portal. Papers are searched live on Europe PMC, PubMed, UniProt, and OpenAlex.',
     tools: ['React', 'TypeScript', 'Europe PMC', 'PubMed'],
   },
   {
@@ -301,8 +301,8 @@ export const projects: Project[] = [
     href: '/research/',
     image: '/portfolio/project-captures/paper-reader.png',
     imageAlt: 'For a list of 63 papers, Europe PMC alone gave full text for 23. Adding NCBI raised that to 32.',
-    summary: 'Paste a PMID, DOI, or a whole reference list and read the full text with its tables, figures, and equations.',
-    detail: 'Full text comes from Europe PMC, then NCBI. PDFs are read in the browser. With a Texas A&M AI key, it also answers questions about a paper and numbers the passages it used.',
+    summary: 'Paste a PMID, DOI, or a whole reference list and read each paper with its summary, findings, tables, and references beside the text.',
+    detail: 'Full text comes from Europe PMC, then NCBI, and PDFs are read in the browser. Hard passages are rewritten in simpler words on the device; a Texas A&M AI key adds answers about the paper.',
     tools: ['React', 'TypeScript', 'PDF.js', 'LLM question answering'],
   },
   {
@@ -328,7 +328,7 @@ export const projects: Project[] = [
     href: '/shotlab/',
     image: '/portfolio/project-captures/shotlab.png',
     imageAlt: 'Diagram of a jump shot at load and at release, marking the knee, hip, and elbow angles, torso lean, and drift that ShotLab measures.',
-    summary: 'Film a jump shot and get the angles, timing, and drift. The analysis runs on the phone.',
+    summary: 'Film a jump shot and get the angles, timing, and drift. The video never leaves the phone.',
     detail: 'MediaPipe finds 33 body landmarks in each frame. ShotLab picks out the load, release, and landing, then compares makes with misses.',
     tools: ['TypeScript', 'MediaPipe'],
   },
