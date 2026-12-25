@@ -341,6 +341,33 @@ export const projects: Project[] = [
     detail: 'A scheduled job collects events and studies twice a day and merges duplicates. Studies rank by guaranteed pay per hour.',
     tools: ['Astro', 'TypeScript', 'GitHub Actions'],
   },
+  {
+    title: 'Ledger',
+    href: '/ledger/',
+    image: '/portfolio/project-captures/ledger.png',
+    imageAlt: 'Ledger dashboard showing cashflow totals, a spending donut chart by folder, six-month income versus expense bars, and benchmark price cards.',
+    summary: 'Personal cashflow, spending folders, grocery unit prices, gas log, and official retail price benchmarks.',
+    detail: 'Tracks expenses and income streams with clickable donut charts, bank CSV import, live ECB exchange rates, Open Food Facts product lookup, and BLS/EIA price benchmarks refreshed twice a week.',
+    tools: ['React', 'TypeScript', 'Firebase', 'FRED'],
+  },
+  {
+    title: 'Stage',
+    href: '/stage/',
+    image: '/portfolio/project-captures/stage.png',
+    imageAlt: 'Stage studio preview showing camera framing guides, a timer pill, a slide card, and a golden Star Wars style teleprompter crawl along the bottom.',
+    summary: 'Camera-enabled teleprompter with a Star Wars bottom crawl, rolling captions, slide notes, and a 3MT pacing timer.',
+    detail: 'Splits scripts into slides, imports PowerPoint speaker notes in the browser, and records clean or captioned video takes locally without uploading clips.',
+    tools: ['React', 'TypeScript', 'MediaRecorder', 'JSZip'],
+  },
+  {
+    title: 'Convert',
+    href: '/convert/',
+    image: '/portfolio/project-captures/convert.png',
+    imageAlt: 'Convert interface showing raw scientific text output on the left and a formatted multi-column Excel workbook preview with a summary sheet on the right.',
+    summary: 'Zero-upload browser converter that turns .txt, .tsv, .log, and Markdown tables into styled .xlsx workbooks.',
+    detail: 'Auto-detects delimiters, fixed-width CLI output, key-value blocks, and JSONL, infers numeric and scientific types, and builds Excel files completely in browser memory.',
+    tools: ['React', 'TypeScript', 'ExcelJS', 'Firebase'],
+  },
 ];
 
 export const teamProjects: TeamProject[] = [
