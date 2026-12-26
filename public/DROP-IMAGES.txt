@@ -8,6 +8,8 @@ Projects (1600 x 1000)
   public/project-captures/pickledger.png
   public/project-captures/shotlab.png
   public/project-captures/radar.png
+  public/project-captures/ledger.png
+  public/project-captures/convert.png
 
 Link preview (1200 x 630)
   public/social-card.png
